@@ -1,0 +1,347 @@
+/* =====================================================================
+   SWISS GRID — International Typographic Style two-column rail layout
+   ===================================================================== */
+@page {
+  size: A4;
+  margin: 13mm 14mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background: #f4f4f5;
+  color: #18181b;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.42;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-page {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 13mm 14mm;
+  box-shadow: 0 2px 12px rgba(9, 9, 11, 0.08);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: #18181b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Asymmetric two-column Swiss header */
+.cv-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: end;
+  border-bottom: 2px solid #09090b;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.cv-header-identity {
+  min-width: 0;
+}
+
+.cv-name {
+  font-size: 21pt;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: #09090b;
+}
+
+.cv-headline {
+  font-size: 10pt;
+  font-weight: 400;
+  color: #52525b;
+  margin-top: 3px;
+}
+
+.cv-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 7.75pt;
+  color: #3f3f46;
+  text-align: right;
+}
+
+/* Two-column left-rail sections */
+.cv-section {
+  display: grid;
+  grid-template-columns: 35mm 1fr;
+  column-gap: 7mm;
+  align-items: start;
+  border-top: 1px solid #d4d4d8;
+  padding-top: 8px;
+  margin-bottom: 11px;
+}
+
+.cv-section-title {
+  font-size: 8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #52525b;
+  line-height: 1.35;
+  padding-top: 1px;
+}
+
+.cv-section-body {
+  min-width: 0;
+}
+
+/* Lists */
+.cv-bullets {
+  padding-left: 14px;
+  margin-top: 3px;
+}
+
+.cv-bullets li {
+  margin-bottom: 2.5px;
+}
+
+/* Summary */
+.cv-summary-text {
+  margin-bottom: 5px;
+}
+
+/* Skills */
+.cv-skill-group {
+  margin-bottom: 3px;
+}
+
+.cv-skill-category {
+  font-weight: 700;
+  color: #09090b;
+}
+
+/* Experience */
+.cv-role {
+  margin-bottom: 10px;
+  break-inside: avoid;
+}
+
+.cv-role:last-child {
+  margin-bottom: 0;
+}
+
+.cv-role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cv-role-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #09090b;
+}
+
+.cv-role-company {
+  font-weight: 500;
+  color: #3f3f46;
+}
+
+.cv-role-dates {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 7.75pt;
+  color: #52525b;
+  white-space: nowrap;
+}
+
+.cv-role-meta {
+  font-size: 8.5pt;
+  color: #52525b;
+  margin-top: 1px;
+}
+
+.cv-clarifier {
+  font-size: 8.25pt;
+  font-style: italic;
+  color: #71717a;
+  margin-top: 2px;
+}
+
+.cv-header .cv-clarifier {
+  grid-column: 1 / -1;
+  margin-top: 5px;
+  font-style: normal;
+  color: #52525b;
+}
+
+.cv-date-note {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 7.75pt;
+  font-style: italic;
+  color: #71717a;
+  text-align: right;
+}
+
+.cv-role-summary {
+  margin-top: 3px;
+}
+
+.cv-role-tech {
+  margin-top: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 7.75pt;
+  color: #52525b;
+}
+
+/* Earlier Career */
+.cv-earlier-intro {
+  font-size: 9pt;
+  color: #52525b;
+  margin-bottom: 4px;
+}
+
+.cv-earlier-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 9pt;
+  margin-bottom: 3px;
+  break-inside: avoid;
+}
+
+/* Projects / Education / Certs */
+.cv-item {
+  margin-bottom: 7px;
+  break-inside: avoid;
+}
+
+.cv-item:last-child {
+  margin-bottom: 0;
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cv-item-title {
+  font-weight: 700;
+  color: #09090b;
+}
+
+.cv-item-meta {
+  font-size: 8.5pt;
+  color: #52525b;
+}
+
+/* Custom Section Primitives */
+.cv-custom-intro {
+  font-size: 8.75pt;
+  color: #52525b;
+  margin-bottom: 5px;
+}
+
+.cv-prose-block {
+  border-left: 2px solid #18181b;
+  padding-left: 10px;
+}
+
+.cv-prose-quote {
+  font-weight: 700;
+  color: #09090b;
+  margin-bottom: 3px;
+}
+
+.cv-kv-grid {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  gap: 4px 12px;
+}
+
+.cv-kv-label {
+  font-weight: 700;
+  color: #09090b;
+}
+
+.cv-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cv-card {
+  padding: 6px 8px;
+  border: 1px solid #e4e4e7;
+  break-inside: avoid;
+}
+
+.cv-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cv-card-title {
+  font-weight: 700;
+  color: #09090b;
+}
+
+.cv-card-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 7.25pt;
+  color: #3f3f46;
+  background: #f4f4f5;
+  border: 1px solid #d4d4d8;
+  padding: 0 4px;
+}
+
+.cv-card-summary {
+  margin-top: 2px;
+}
+
+.cv-card-takeaway {
+  margin-top: 3px;
+  font-size: 8.75pt;
+  color: #3f3f46;
+}
+
+/* Footer */
+.cv-footer-note {
+  margin-top: 12px;
+  padding-top: 7px;
+  border-top: 1px solid #d4d4d8;
+  font-size: 8pt;
+  color: #71717a;
+  text-align: right;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .cv-page {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+}

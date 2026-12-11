@@ -1,0 +1,325 @@
+/* =====================================================================
+   CLASSIC SERIF — Traditional editorial / academic single-column CV
+   ===================================================================== */
+@page {
+  size: A4;
+  margin: 16mm 17mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background: #f5f5f4;
+  color: #1c1917;
+  font-family:
+    Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino,
+    "Times New Roman", serif;
+  font-size: 10pt;
+  line-height: 1.48;
+}
+
+.cv-page {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 16mm 17mm;
+  box-shadow: 0 2px 14px rgba(28, 25, 23, 0.08);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: #292524;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Centered editorial header with classic double rule */
+.cv-header {
+  text-align: center;
+  border-bottom: 3px double #1c1917;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.cv-name {
+  font-size: 21pt;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #1c1917;
+}
+
+.cv-headline {
+  font-size: 10.75pt;
+  font-style: italic;
+  color: #57534e;
+  margin-top: 3px;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin-top: 7px;
+  font-size: 9pt;
+  color: #44403c;
+}
+
+/* Sections */
+.cv-section {
+  margin-bottom: 15px;
+}
+
+.cv-section-title {
+  font-size: 11pt;
+  font-weight: 700;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+  border-bottom: 0.75px solid #a8a29e;
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+  color: #1c1917;
+}
+
+/* Lists */
+.cv-bullets {
+  padding-left: 17px;
+  margin-top: 4px;
+}
+
+.cv-bullets li {
+  margin-bottom: 3px;
+}
+
+/* Summary */
+.cv-summary-text {
+  margin-bottom: 6px;
+}
+
+/* Skills */
+.cv-skill-group {
+  margin-bottom: 4px;
+}
+
+.cv-skill-category {
+  font-weight: 700;
+  color: #292524;
+}
+
+/* Experience */
+.cv-role {
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+
+.cv-role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-role-title {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.cv-role-company {
+  font-style: italic;
+  font-weight: 400;
+  color: #44403c;
+}
+
+.cv-role-dates {
+  font-size: 9pt;
+  color: #57534e;
+  white-space: nowrap;
+}
+
+.cv-role-meta {
+  font-size: 9pt;
+  color: #57534e;
+  margin-top: 1px;
+}
+
+.cv-clarifier {
+  font-size: 8.75pt;
+  font-style: italic;
+  color: #78716c;
+  margin-top: 2px;
+}
+
+.cv-header .cv-clarifier {
+  text-align: center;
+  margin-top: 5px;
+}
+
+.cv-date-note {
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #78716c;
+  text-align: right;
+}
+
+.cv-role-summary {
+  margin-top: 4px;
+}
+
+.cv-role-tech {
+  margin-top: 4px;
+  font-size: 8.75pt;
+  color: #57534e;
+}
+
+/* Earlier Career */
+.cv-earlier-intro {
+  font-size: 9.5pt;
+  font-style: italic;
+  color: #44403c;
+  margin-bottom: 5px;
+}
+
+.cv-earlier-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9.25pt;
+  margin-bottom: 3px;
+  break-inside: avoid;
+}
+
+/* Projects / Education / Certs */
+.cv-item {
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-item-title {
+  font-weight: 700;
+}
+
+.cv-item-meta {
+  font-size: 9pt;
+  color: #57534e;
+}
+
+/* Custom Section Primitives */
+.cv-custom-intro {
+  font-size: 9.25pt;
+  font-style: italic;
+  color: #57534e;
+  margin-bottom: 6px;
+}
+
+.cv-prose-block {
+  border-left: 2px solid #a8a29e;
+  padding: 2px 0 2px 12px;
+  margin-top: 4px;
+  background: #fafaf9;
+}
+
+.cv-prose-quote {
+  font-style: italic;
+  font-weight: 600;
+  color: #1c1917;
+  margin-bottom: 4px;
+}
+
+.cv-kv-grid {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 5px 14px;
+  margin-top: 4px;
+}
+
+.cv-kv-label {
+  font-weight: 700;
+  color: #292524;
+}
+
+.cv-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cv-card {
+  padding: 7px 10px;
+  border: 0.75px solid #d6d3d1;
+  background: #fafaf9;
+  break-inside: avoid;
+}
+
+.cv-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cv-card-title {
+  font-weight: 700;
+}
+
+.cv-card-badge {
+  font-size: 8pt;
+  font-style: italic;
+  color: #57534e;
+  background: #ffffff;
+  border: 0.75px solid #d6d3d1;
+  padding: 0 5px;
+}
+
+.cv-card-summary {
+  margin-top: 3px;
+}
+
+.cv-card-takeaway {
+  margin-top: 3px;
+  font-size: 9.25pt;
+  color: #44403c;
+}
+
+/* Footer */
+.cv-footer-note {
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 0.75px solid #d6d3d1;
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #78716c;
+  text-align: center;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .cv-page {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+}

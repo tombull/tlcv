@@ -1,7 +1,17 @@
+import { classicSerifTemplate } from "./classic-serif";
+import { editorialSlateTemplate } from "./editorial-slate";
+import { executiveNavyTemplate } from "./executive-navy";
 import { genericTemplate } from "./generic";
+import { swissGridTemplate } from "./swiss-grid";
 import type { CvTemplate } from "./types";
 
-const TEMPLATE_LIST: readonly CvTemplate[] = [genericTemplate];
+const TEMPLATE_LIST: readonly CvTemplate[] = [
+  genericTemplate,
+  classicSerifTemplate,
+  executiveNavyTemplate,
+  swissGridTemplate,
+  editorialSlateTemplate,
+];
 
 const TEMPLATE_BY_ID: ReadonlyMap<string, CvTemplate> = new Map(
   TEMPLATE_LIST.map((template) => [template.id, template]),

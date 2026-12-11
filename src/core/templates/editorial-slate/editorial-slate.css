@@ -1,0 +1,323 @@
+/* =====================================================================
+   EDITORIAL SLATE — Serif headings + humanist sans body with slate-teal
+   ===================================================================== */
+@page {
+  size: A4;
+  margin: 15mm 16mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+    sans-serif;
+  font-size: 9.75pt;
+  line-height: 1.46;
+}
+
+.cv-page {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 15mm 16mm;
+  box-shadow: 0 2px 14px rgba(30, 41, 59, 0.08);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: #2c5252;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Understated editorial header */
+.cv-header {
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 11px;
+  margin-bottom: 16px;
+}
+
+.cv-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22pt;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+  line-height: 1.15;
+}
+
+.cv-headline {
+  font-size: 10.5pt;
+  font-weight: 500;
+  color: #2c5252;
+  margin-top: 3px;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: 7px;
+  font-size: 8.75pt;
+  color: #475569;
+}
+
+/* Sections — title-case serif headings (not all-caps) */
+.cv-section {
+  margin-bottom: 15px;
+}
+
+.cv-section-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12pt;
+  font-weight: 400;
+  color: #2c5252;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 3px;
+  margin-bottom: 9px;
+}
+
+/* Lists */
+.cv-bullets {
+  padding-left: 16px;
+  margin-top: 4px;
+}
+
+.cv-bullets li {
+  margin-bottom: 3px;
+}
+
+/* Summary */
+.cv-summary-text {
+  margin-bottom: 6px;
+}
+
+/* Skills */
+.cv-skill-group {
+  margin-bottom: 4px;
+}
+
+.cv-skill-category {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Experience with subtle left editorial guide rail */
+.cv-role {
+  border-left: 1.5px solid #cbd5e1;
+  padding-left: 10px;
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+
+.cv-role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-role-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cv-role-company {
+  font-weight: 600;
+  color: #2c5252;
+}
+
+.cv-role-dates {
+  font-size: 8.75pt;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.cv-role-meta {
+  font-size: 8.75pt;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.cv-clarifier {
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.cv-date-note {
+  font-size: 8.25pt;
+  font-style: italic;
+  color: #64748b;
+  text-align: right;
+}
+
+.cv-role-summary {
+  margin-top: 4px;
+}
+
+.cv-role-tech {
+  margin-top: 4px;
+  font-size: 8.5pt;
+  color: #475569;
+}
+
+/* Earlier Career */
+.cv-earlier-intro {
+  font-size: 9.25pt;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+.cv-earlier-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9pt;
+  margin-bottom: 3px;
+  break-inside: avoid;
+}
+
+/* Projects / Education / Certs */
+.cv-item {
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-item-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cv-item-meta {
+  font-size: 8.75pt;
+  color: #475569;
+}
+
+/* Custom Section Primitives */
+.cv-custom-intro {
+  font-size: 9pt;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.cv-prose-block {
+  border-left: 2px solid #2c5252;
+  padding-left: 11px;
+  margin-top: 4px;
+}
+
+.cv-prose-quote {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 10.25pt;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.cv-kv-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 5px 14px;
+  margin-top: 4px;
+}
+
+.cv-kv-label {
+  font-weight: 600;
+  color: #2c5252;
+}
+
+.cv-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cv-card {
+  padding: 7px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 2px;
+  break-inside: avoid;
+}
+
+.cv-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cv-card-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cv-card-badge {
+  font-size: 7.75pt;
+  color: #2c5252;
+  background: #f0f5f5;
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  padding: 0 5px;
+}
+
+.cv-card-summary {
+  margin-top: 2px;
+}
+
+.cv-card-takeaway {
+  margin-top: 3px;
+  font-size: 9pt;
+  color: #334155;
+}
+
+/* Footer */
+.cv-footer-note {
+  margin-top: 15px;
+  padding-top: 8px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #64748b;
+  text-align: center;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .cv-page {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+}

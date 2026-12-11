@@ -234,6 +234,7 @@ export function TemplatePreviewPage() {
   }
 
   const outputSlugs = summary?.outputSlugs ?? [];
+  const activeTemplate = templates.find((tpl) => tpl.id === templateId);
 
   return (
     <div className="flex h-screen flex-col bg-slate-100 text-slate-900">
@@ -284,6 +285,7 @@ export function TemplatePreviewPage() {
               <span>Template</span>
               <select
                 value={templateId}
+                title={activeTemplate?.description}
                 onChange={(e) => {
                   setTemplateId(e.target.value);
                   clearPdfResult();

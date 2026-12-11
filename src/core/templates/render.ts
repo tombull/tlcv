@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { CvDocument } from "../../shared/schemas/cv";
 import { getTemplate } from "./index";
+import schemaOverlayCss from "./schema-overlay.css?raw";
 import type { RenderOptions } from "./types";
 
 function escapeHtml(value: string): string {
@@ -26,5 +27,5 @@ export function renderCvToHtml(
   const title = escapeHtml(`${cv.header.fullName} — CV`);
   const bodyAttr = showSchema ? ' class="show-schema"' : "";
 
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${title}</title><style>${template.css}</style></head><body${bodyAttr}>${markup}</body></html>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${title}</title><style>${template.css}\n${schemaOverlayCss}</style></head><body${bodyAttr}>${markup}</body></html>`;
 }

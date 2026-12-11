@@ -133,14 +133,24 @@ describe("resolveSectionOrder", () => {
 });
 
 describe("template registry", () => {
-  it("lists and resolves the generic template", () => {
+  it("lists and resolves all 5 built-in templates", () => {
     const templates = listTemplates();
-    expect(templates.map((t) => t.id)).toContain("generic");
+    expect(templates.map((t) => t.id)).toEqual([
+      "generic",
+      "classic-serif",
+      "executive-navy",
+      "swiss-grid",
+      "editorial-slate",
+    ]);
 
-    const generic = getTemplate("generic");
-    expect(generic.id).toBe("generic");
-    expect(generic.css).toContain("@page");
-    expect(generic.css).toContain(".cv-page");
+    for (const tpl of templates) {
+      const resolved = getTemplate(tpl.id);
+      expect(resolved.id).toBe(tpl.id);
+      expect(resolved.name.length).toBeGreaterThan(0);
+      expect(resolved.description.length).toBeGreaterThan(0);
+      expect(resolved.css).toContain("@page");
+      expect(resolved.css).toContain(".cv-page");
+    }
   });
 
   it("throws a descriptive error for unknown template ids", () => {
@@ -273,6 +283,30 @@ describe("renderCvToHtml", () => {
     expect(html).toContain(
       "<title>Fictional &lt;&quot;Example&quot;&gt; &amp; Co — CV</title>",
     );
+  });
+
+  it("renders every registered template deterministically with distinct CSS and schema overlay support", () => {
+    const sample = loadSampleCv();
+    const templates = listTemplates();
+    const renderedStyles = new Set<string>();
+
+    for (const tpl of templates) {
+      const html1 = renderCvToHtml(sample, tpl.id);
+      const html2 = renderCvToHtml(sample, tpl.id);
+      expect(html1).toBe(html2);
+      expect(html1).toContain("Samantha Example");
+      expect(html1).toContain('data-section-key="custom:point-of-view"');
+      expect(html1).toContain(".schema-order-box");
+      expect(html1).not.toContain('<body class="show-schema">');
+
+      const withSchema = renderCvToHtml(sample, tpl.id, { showSchema: true });
+      expect(withSchema).toContain('<body class="show-schema">');
+      expect(withSchema).toContain("REQ header.fullName");
+
+      renderedStyles.add(tpl.css);
+    }
+
+    expect(renderedStyles.size).toBe(templates.length);
   });
 
   it("throws when rendering with an unknown template id", () => {

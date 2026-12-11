@@ -1,0 +1,348 @@
+/* =====================================================================
+   EXECUTIVE NAVY — Compact corporate executive layout with navy accents
+   ===================================================================== */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background: #eef2f6;
+  color: #1e293b;
+  font-family:
+    "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.38;
+}
+
+.cv-page {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 12mm 14mm;
+  border-top: 4px solid #1e3a5f;
+  box-shadow: 0 2px 14px rgba(15, 41, 66, 0.09);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: #1e3a5f;
+  text-decoration: none;
+  border-bottom: 0.75px solid #94a3b8;
+}
+
+/* Two-column executive header band */
+.cv-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: start;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3.5px solid #1e3a5f;
+  padding: 10px 12px;
+  margin-bottom: 13px;
+}
+
+.cv-header-identity {
+  min-width: 0;
+}
+
+.cv-name {
+  font-size: 19pt;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0f2942;
+  line-height: 1.15;
+}
+
+.cv-headline {
+  font-size: 10.25pt;
+  font-weight: 500;
+  color: #334155;
+  margin-top: 2px;
+}
+
+.cv-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 8.5pt;
+  color: #475569;
+  text-align: right;
+}
+
+/* Sections */
+.cv-section {
+  margin-bottom: 11px;
+}
+
+.cv-section-title {
+  font-size: 9.75pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #1e3a5f;
+  border-left: 3px solid #1e3a5f;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 1px 0 3px 7px;
+  margin-bottom: 7px;
+}
+
+/* Lists */
+.cv-bullets {
+  padding-left: 15px;
+  margin-top: 3px;
+}
+
+.cv-bullets li {
+  margin-bottom: 2.5px;
+}
+
+/* Summary */
+.cv-summary-text {
+  margin-bottom: 5px;
+}
+
+/* Skills */
+.cv-skill-group {
+  margin-bottom: 3px;
+}
+
+.cv-skill-category {
+  font-weight: 700;
+  color: #0f2942;
+}
+
+/* Experience */
+.cv-role {
+  margin-bottom: 9px;
+  break-inside: avoid;
+}
+
+.cv-role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-role-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cv-role-company {
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.cv-role-dates {
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.cv-role-meta {
+  font-size: 8.5pt;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.cv-clarifier {
+  font-size: 8.25pt;
+  font-style: italic;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.cv-header .cv-clarifier {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 0.75px solid #e2e8f0;
+  color: #475569;
+}
+
+.cv-date-note {
+  font-size: 8pt;
+  font-weight: 400;
+  font-style: italic;
+  color: #64748b;
+  text-align: right;
+}
+
+.cv-role-summary {
+  margin-top: 3px;
+}
+
+.cv-role-tech {
+  margin-top: 3px;
+  font-size: 8.25pt;
+  color: #475569;
+}
+
+/* Earlier Career */
+.cv-earlier-intro {
+  font-size: 9pt;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.cv-earlier-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 8.75pt;
+  margin-bottom: 2.5px;
+  break-inside: avoid;
+}
+
+/* Projects / Education / Certs */
+.cv-item {
+  margin-bottom: 7px;
+  break-inside: avoid;
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-item-title {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cv-item-meta {
+  font-size: 8.5pt;
+  color: #475569;
+}
+
+/* Custom Section Primitives */
+.cv-custom-intro {
+  font-size: 8.75pt;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+.cv-prose-block {
+  border-left: 2.5px solid #1e3a5f;
+  background: #f8fafc;
+  padding: 5px 10px;
+  margin-top: 3px;
+}
+
+.cv-prose-quote {
+  font-weight: 600;
+  color: #0f2942;
+  margin-bottom: 3px;
+}
+
+.cv-kv-grid {
+  display: grid;
+  grid-template-columns: 135px 1fr;
+  gap: 4px 12px;
+  margin-top: 3px;
+}
+
+.cv-kv-label {
+  font-weight: 700;
+  color: #1e3a5f;
+  padding-bottom: 3px;
+  border-bottom: 0.75px solid #e2e8f0;
+}
+
+.cv-kv-grid > div:not(.cv-kv-label) {
+  padding-bottom: 3px;
+  border-bottom: 0.75px solid #e2e8f0;
+}
+
+.cv-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.cv-card {
+  padding: 5px 9px;
+  border: 1px solid #e2e8f0;
+  border-left: 2.5px solid #1e3a5f;
+  background: #f8fafc;
+  break-inside: avoid;
+}
+
+.cv-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cv-card-title {
+  font-weight: 700;
+  color: #0f2942;
+}
+
+.cv-card-badge {
+  font-size: 7.75pt;
+  font-weight: 600;
+  color: #1e3a5f;
+  background: #e2e8f0;
+  padding: 0 5px;
+  border-radius: 2px;
+}
+
+.cv-card-summary {
+  margin-top: 2px;
+}
+
+.cv-card-takeaway {
+  margin-top: 3px;
+  font-size: 8.75pt;
+  color: #334155;
+}
+
+/* Footer */
+.cv-footer-note {
+  margin-top: 12px;
+  padding-top: 6px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 8.25pt;
+  font-style: italic;
+  color: #64748b;
+  text-align: center;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .cv-page {
+    box-shadow: none;
+    border-top: 4px solid #1e3a5f;
+    padding: 4mm 0 0;
+    max-width: none;
+  }
+}

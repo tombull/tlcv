@@ -1,0 +1,111 @@
+/* =====================================================================
+   SCHEMA INSPECTION OVERLAY (Shared across all CV templates)
+   ===================================================================== */
+.schema-order-box {
+  display: none;
+  max-width: 210mm;
+  margin: 0 auto 14px;
+  padding: 10px 14px;
+  background: #fffbeb;
+  border: 1.5px dashed #d97706;
+  border-radius: 6px;
+  font-size: 8.5pt;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  color: #111827;
+}
+
+body.show-schema .schema-order-box {
+  display: block;
+}
+
+.schema-order-box pre {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid #fde68a;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 8pt;
+  overflow-x: auto;
+  color: #1f2937;
+}
+
+/* Annotated state (toggled via body.show-schema) */
+body.show-schema [data-req] {
+  outline: 1.5px solid #93c5fd;
+  background-color: rgba(239, 246, 255, 0.45);
+  border-radius: 2px;
+}
+
+body.show-schema [data-opt] {
+  outline: 1.5px dashed #fcd34d;
+  background-color: rgba(255, 251, 235, 0.55);
+  border-radius: 2px;
+}
+
+body.show-schema .cv-section[data-req] {
+  padding: 6px 8px;
+  outline: 1.5px solid #2563eb;
+  background-color: rgba(239, 246, 255, 0.18);
+}
+
+body.show-schema .cv-section[data-opt] {
+  padding: 6px 8px;
+  outline: 1.5px dashed #d97706;
+  background-color: rgba(255, 251, 235, 0.25);
+}
+
+.tag {
+  display: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 7pt;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 4px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: normal;
+  font-variant-caps: normal;
+}
+
+body.show-schema .tag {
+  display: inline-block;
+}
+
+.tag-req {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+}
+
+.tag-opt {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px dashed #f59e0b;
+}
+
+/* Print mode always renders the clean CV without schema chrome */
+@media print {
+  .schema-order-box,
+  body.show-schema .schema-order-box {
+    display: none;
+  }
+
+  body.show-schema [data-req],
+  body.show-schema [data-opt],
+  body.show-schema .cv-section[data-req],
+  body.show-schema .cv-section[data-opt] {
+    outline: none;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .tag,
+  body.show-schema .tag {
+    display: none;
+  }
+}

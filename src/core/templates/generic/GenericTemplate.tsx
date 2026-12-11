@@ -57,32 +57,34 @@ function renderBuiltInSection(
               show={showSchema}
             />
           </h2>
-          {summary.text ? (
-            <p className="cv-summary-text" data-opt="summary.text">
-              {summary.text}
-              <SchemaTag
-                kind="opt"
-                label="OPT summary.text"
-                show={showSchema}
-              />
-            </p>
-          ) : null}
-          {summary.highlights && summary.highlights.length > 0 ? (
-            <ul className="cv-bullets" data-opt="summary.highlights">
-              {summary.highlights.map((highlight, idx) => (
-                <li key={highlight}>
-                  {highlight}
-                  {idx === 0 ? (
-                    <SchemaTag
-                      kind="opt"
-                      label="OPT summary.highlights[]"
-                      show={showSchema}
-                    />
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <div className="cv-section-body">
+            {summary.text ? (
+              <p className="cv-summary-text" data-opt="summary.text">
+                {summary.text}
+                <SchemaTag
+                  kind="opt"
+                  label="OPT summary.text"
+                  show={showSchema}
+                />
+              </p>
+            ) : null}
+            {summary.highlights && summary.highlights.length > 0 ? (
+              <ul className="cv-bullets" data-opt="summary.highlights">
+                {summary.highlights.map((highlight, idx) => (
+                  <li key={highlight}>
+                    {highlight}
+                    {idx === 0 ? (
+                      <SchemaTag
+                        kind="opt"
+                        label="OPT summary.highlights[]"
+                        show={showSchema}
+                      />
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
         </section>
       );
     }
@@ -107,30 +109,34 @@ function renderBuiltInSection(
               show={showSchema}
             />
           </h2>
-          {skills.groups.map((group, idx) => (
-            <div
-              key={group.category}
-              className="cv-skill-group"
-              data-req={idx === 0 ? "skills.groups[]" : undefined}
-            >
-              <span
-                className="cv-skill-category"
-                data-req={idx === 0 ? "skills.groups[].category" : undefined}
+          <div className="cv-section-body">
+            {skills.groups.map((group, idx) => (
+              <div
+                key={group.category}
+                className="cv-skill-group"
+                data-req={idx === 0 ? "skills.groups[]" : undefined}
               >
-                {group.category}:
-              </span>{" "}
-              <span data-req={idx === 0 ? "skills.groups[].items" : undefined}>
-                {group.items.join(", ")}
-              </span>
-              {idx === 0 ? (
-                <SchemaTag
-                  kind="req"
-                  label="REQ group.category + items[]"
-                  show={showSchema}
-                />
-              ) : null}
-            </div>
-          ))}
+                <span
+                  className="cv-skill-category"
+                  data-req={idx === 0 ? "skills.groups[].category" : undefined}
+                >
+                  {group.category}:
+                </span>{" "}
+                <span
+                  data-req={idx === 0 ? "skills.groups[].items" : undefined}
+                >
+                  {group.items.join(", ")}
+                </span>
+                {idx === 0 ? (
+                  <SchemaTag
+                    kind="req"
+                    label="REQ group.category + items[]"
+                    show={showSchema}
+                  />
+                ) : null}
+              </div>
+            ))}
+          </div>
         </section>
       );
     }
@@ -151,170 +157,176 @@ function renderBuiltInSection(
               show={showSchema}
             />
           </h2>
-          {cv.experience.map((role, idx) => {
-            const isFirst = idx === 0;
-            return (
-              <article
-                key={`${role.company}-${role.title}-${role.startDate}`}
-                className="cv-role"
-                data-req={isFirst ? "experience[]" : undefined}
-              >
-                <div className="cv-role-header">
-                  <div>
-                    <span
-                      className="cv-role-title"
-                      data-req={isFirst ? "experience[].title" : undefined}
-                    >
-                      {role.title}
-                    </span>
-                    {isFirst ? (
-                      <SchemaTag
-                        kind="req"
-                        label="REQ title"
-                        show={showSchema}
-                      />
-                    ) : null}{" "}
-                    &mdash;{" "}
-                    <span
-                      className="cv-role-company"
-                      data-req={isFirst ? "experience[].company" : undefined}
-                    >
-                      {role.company}
-                    </span>
-                    {isFirst ? (
-                      <SchemaTag
-                        kind="req"
-                        label="REQ company"
-                        show={showSchema}
-                      />
-                    ) : null}
-                  </div>
-                  <div className="cv-role-dates">
+          <div className="cv-section-body">
+            {cv.experience.map((role, idx) => {
+              const isFirst = idx === 0;
+              return (
+                <article
+                  key={`${role.company}-${role.title}-${role.startDate}`}
+                  className="cv-role"
+                  data-req={isFirst ? "experience[]" : undefined}
+                >
+                  <div className="cv-role-header">
                     <div>
                       <span
-                        data-req={
-                          isFirst ? "experience[].startDate" : undefined
-                        }
+                        className="cv-role-title"
+                        data-req={isFirst ? "experience[].title" : undefined}
                       >
-                        {formatDateRange(role.startDate, role.endDate)}
+                        {role.title}
                       </span>
                       {isFirst ? (
-                        <>
-                          <SchemaTag
-                            kind="req"
-                            label="REQ startDate"
-                            show={showSchema}
-                          />
+                        <SchemaTag
+                          kind="req"
+                          label="REQ title"
+                          show={showSchema}
+                        />
+                      ) : null}{" "}
+                      &mdash;{" "}
+                      <span
+                        className="cv-role-company"
+                        data-req={isFirst ? "experience[].company" : undefined}
+                      >
+                        {role.company}
+                      </span>
+                      {isFirst ? (
+                        <SchemaTag
+                          kind="req"
+                          label="REQ company"
+                          show={showSchema}
+                        />
+                      ) : null}
+                    </div>
+                    <div className="cv-role-dates">
+                      <div>
+                        <span
+                          data-req={
+                            isFirst ? "experience[].startDate" : undefined
+                          }
+                        >
+                          {formatDateRange(role.startDate, role.endDate)}
+                        </span>
+                        {isFirst ? (
+                          <>
+                            <SchemaTag
+                              kind="req"
+                              label="REQ startDate"
+                              show={showSchema}
+                            />
+                            <SchemaTag
+                              kind="opt"
+                              label="OPT endDate"
+                              show={showSchema}
+                            />
+                          </>
+                        ) : null}
+                      </div>
+                      {role.dateNote ? (
+                        <div
+                          className="cv-date-note"
+                          data-opt="experience[].dateNote"
+                        >
+                          ({role.dateNote})
                           <SchemaTag
                             kind="opt"
-                            label="OPT endDate"
+                            label="OPT dateNote"
+                            show={showSchema}
+                          />
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  {role.location || role.companyContext ? (
+                    <div className="cv-role-meta">
+                      {role.location ? (
+                        <>
+                          <span data-opt="experience[].location">
+                            {role.location}
+                          </span>
+                          <SchemaTag
+                            kind="opt"
+                            label="OPT location"
+                            show={showSchema}
+                          />
+                        </>
+                      ) : null}
+                      {role.location && role.companyContext ? " · " : null}
+                      {role.companyContext ? (
+                        <>
+                          <span data-opt="experience[].companyContext">
+                            {role.companyContext}
+                          </span>
+                          <SchemaTag
+                            kind="opt"
+                            label="OPT companyContext"
                             show={showSchema}
                           />
                         </>
                       ) : null}
                     </div>
-                    {role.dateNote ? (
-                      <div
-                        className="cv-date-note"
-                        data-opt="experience[].dateNote"
-                      >
-                        ({role.dateNote})
-                        <SchemaTag
-                          kind="opt"
-                          label="OPT dateNote"
-                          show={showSchema}
-                        />
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
+                  ) : null}
 
-                {role.location || role.companyContext ? (
-                  <div className="cv-role-meta">
-                    {role.location ? (
-                      <>
-                        <span data-opt="experience[].location">
-                          {role.location}
-                        </span>
-                        <SchemaTag
-                          kind="opt"
-                          label="OPT location"
-                          show={showSchema}
-                        />
-                      </>
-                    ) : null}
-                    {role.location && role.companyContext ? " · " : null}
-                    {role.companyContext ? (
-                      <>
-                        <span data-opt="experience[].companyContext">
-                          {role.companyContext}
-                        </span>
-                        <SchemaTag
-                          kind="opt"
-                          label="OPT companyContext"
-                          show={showSchema}
-                        />
-                      </>
-                    ) : null}
-                  </div>
-                ) : null}
+                  {role.note ? (
+                    <p className="cv-clarifier" data-opt="experience[].note">
+                      {role.note}
+                      <SchemaTag
+                        kind="opt"
+                        label="OPT note"
+                        show={showSchema}
+                      />
+                    </p>
+                  ) : null}
 
-                {role.note ? (
-                  <p className="cv-clarifier" data-opt="experience[].note">
-                    {role.note}
-                    <SchemaTag kind="opt" label="OPT note" show={showSchema} />
-                  </p>
-                ) : null}
+                  {role.summary ? (
+                    <p
+                      className="cv-role-summary"
+                      data-opt="experience[].summary"
+                    >
+                      {role.summary}
+                      <SchemaTag
+                        kind="opt"
+                        label="OPT summary"
+                        show={showSchema}
+                      />
+                    </p>
+                  ) : null}
 
-                {role.summary ? (
-                  <p
-                    className="cv-role-summary"
-                    data-opt="experience[].summary"
+                  <ul
+                    className="cv-bullets"
+                    data-req={isFirst ? "experience[].achievements" : undefined}
                   >
-                    {role.summary}
-                    <SchemaTag
-                      kind="opt"
-                      label="OPT summary"
-                      show={showSchema}
-                    />
-                  </p>
-                ) : null}
+                    {role.achievements.map((achievement, aIdx) => (
+                      <li key={achievement}>
+                        {achievement}
+                        {isFirst && aIdx === 0 ? (
+                          <SchemaTag
+                            kind="req"
+                            label="REQ achievements[] (min 1)"
+                            show={showSchema}
+                          />
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
 
-                <ul
-                  className="cv-bullets"
-                  data-req={isFirst ? "experience[].achievements" : undefined}
-                >
-                  {role.achievements.map((achievement, aIdx) => (
-                    <li key={achievement}>
-                      {achievement}
-                      {isFirst && aIdx === 0 ? (
-                        <SchemaTag
-                          kind="req"
-                          label="REQ achievements[] (min 1)"
-                          show={showSchema}
-                        />
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-
-                {role.technologies && role.technologies.length > 0 ? (
-                  <div
-                    className="cv-role-tech"
-                    data-opt="experience[].technologies"
-                  >
-                    <strong>Key technologies:</strong>{" "}
-                    {role.technologies.join(", ")}
-                    <SchemaTag
-                      kind="opt"
-                      label="OPT technologies[]"
-                      show={showSchema}
-                    />
-                  </div>
-                ) : null}
-              </article>
-            );
-          })}
+                  {role.technologies && role.technologies.length > 0 ? (
+                    <div
+                      className="cv-role-tech"
+                      data-opt="experience[].technologies"
+                    >
+                      <strong>Key technologies:</strong>{" "}
+                      {role.technologies.join(", ")}
+                      <SchemaTag
+                        kind="opt"
+                        label="OPT technologies[]"
+                        show={showSchema}
+                      />
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
+          </div>
         </section>
       );
     }
@@ -339,83 +351,85 @@ function renderBuiltInSection(
               show={showSchema}
             />
           </h2>
-          {earlierCareer.intro ? (
-            <p className="cv-earlier-intro" data-opt="earlierCareer.intro">
-              {earlierCareer.intro}
-              <SchemaTag
-                kind="opt"
-                label="OPT earlierCareer.intro"
-                show={showSchema}
-              />
-            </p>
-          ) : null}
-          {earlierCareer.roles.map((role, idx) => {
-            const isFirst = idx === 0;
-            return (
-              <div
-                key={`${role.company}-${role.title}-${role.dateRange}`}
-                className="cv-earlier-row"
-                data-req={isFirst ? "earlierCareer.roles[]" : undefined}
-              >
-                <div>
-                  <strong
-                    data-req={
-                      isFirst ? "earlierCareer.roles[].title" : undefined
-                    }
-                  >
-                    {role.title}
-                  </strong>
-                  ,{" "}
-                  <span
-                    data-req={
-                      isFirst ? "earlierCareer.roles[].company" : undefined
-                    }
-                  >
-                    {role.company}
-                  </span>
-                  {role.note ? (
-                    <>
-                      {" "}
-                      <span data-opt="earlierCareer.roles[].note">
-                        &mdash; {role.note}
-                      </span>
-                    </>
-                  ) : null}
-                  {isFirst ? (
-                    <>
-                      <SchemaTag
-                        kind="req"
-                        label="REQ title, company"
-                        show={showSchema}
-                      />
-                      {role.note ? (
+          <div className="cv-section-body">
+            {earlierCareer.intro ? (
+              <p className="cv-earlier-intro" data-opt="earlierCareer.intro">
+                {earlierCareer.intro}
+                <SchemaTag
+                  kind="opt"
+                  label="OPT earlierCareer.intro"
+                  show={showSchema}
+                />
+              </p>
+            ) : null}
+            {earlierCareer.roles.map((role, idx) => {
+              const isFirst = idx === 0;
+              return (
+                <div
+                  key={`${role.company}-${role.title}-${role.dateRange}`}
+                  className="cv-earlier-row"
+                  data-req={isFirst ? "earlierCareer.roles[]" : undefined}
+                >
+                  <div>
+                    <strong
+                      data-req={
+                        isFirst ? "earlierCareer.roles[].title" : undefined
+                      }
+                    >
+                      {role.title}
+                    </strong>
+                    ,{" "}
+                    <span
+                      data-req={
+                        isFirst ? "earlierCareer.roles[].company" : undefined
+                      }
+                    >
+                      {role.company}
+                    </span>
+                    {role.note ? (
+                      <>
+                        {" "}
+                        <span data-opt="earlierCareer.roles[].note">
+                          &mdash; {role.note}
+                        </span>
+                      </>
+                    ) : null}
+                    {isFirst ? (
+                      <>
                         <SchemaTag
-                          kind="opt"
-                          label="OPT note"
+                          kind="req"
+                          label="REQ title, company"
                           show={showSchema}
                         />
-                      ) : null}
-                    </>
-                  ) : null}
+                        {role.note ? (
+                          <SchemaTag
+                            kind="opt"
+                            label="OPT note"
+                            show={showSchema}
+                          />
+                        ) : null}
+                      </>
+                    ) : null}
+                  </div>
+                  <div
+                    className="cv-role-dates"
+                    data-req={
+                      isFirst ? "earlierCareer.roles[].dateRange" : undefined
+                    }
+                  >
+                    {role.dateRange}
+                    {isFirst ? (
+                      <SchemaTag
+                        kind="req"
+                        label="REQ dateRange"
+                        show={showSchema}
+                      />
+                    ) : null}
+                  </div>
                 </div>
-                <div
-                  className="cv-role-dates"
-                  data-req={
-                    isFirst ? "earlierCareer.roles[].dateRange" : undefined
-                  }
-                >
-                  {role.dateRange}
-                  {isFirst ? (
-                    <SchemaTag
-                      kind="req"
-                      label="REQ dateRange"
-                      show={showSchema}
-                    />
-                  ) : null}
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </section>
       );
     }
@@ -440,112 +454,118 @@ function renderBuiltInSection(
               show={showSchema}
             />
           </h2>
-          {projects.map((project, idx) => {
-            const isFirst = idx === 0;
-            return (
-              <div
-                key={project.name}
-                className="cv-item"
-                data-req={isFirst ? "projects[]" : undefined}
-              >
-                <div className="cv-item-header">
-                  <div>
-                    <span
-                      className="cv-item-title"
-                      data-req={isFirst ? "projects[].name" : undefined}
-                    >
-                      {project.name}
-                    </span>
+          <div className="cv-section-body">
+            {projects.map((project, idx) => {
+              const isFirst = idx === 0;
+              return (
+                <div
+                  key={project.name}
+                  className="cv-item"
+                  data-req={isFirst ? "projects[]" : undefined}
+                >
+                  <div className="cv-item-header">
+                    <div>
+                      <span
+                        className="cv-item-title"
+                        data-req={isFirst ? "projects[].name" : undefined}
+                      >
+                        {project.name}
+                      </span>
+                      {isFirst ? (
+                        <SchemaTag
+                          kind="req"
+                          label="REQ name"
+                          show={showSchema}
+                        />
+                      ) : null}
+                      {project.role ? (
+                        <>
+                          {" "}
+                          <span
+                            className="cv-item-meta"
+                            data-opt="projects[].role"
+                          >
+                            &mdash; {project.role}
+                          </span>
+                          <SchemaTag
+                            kind="opt"
+                            label="OPT role"
+                            show={showSchema}
+                          />
+                        </>
+                      ) : null}
+                    </div>
+                    {project.dateRange ? (
+                      <div
+                        className="cv-role-dates"
+                        data-opt="projects[].dateRange"
+                      >
+                        {project.dateRange}
+                        <SchemaTag
+                          kind="opt"
+                          label="OPT dateRange"
+                          show={showSchema}
+                        />
+                      </div>
+                    ) : null}
+                  </div>
+                  <p data-req={isFirst ? "projects[].description" : undefined}>
+                    {project.description}
                     {isFirst ? (
                       <SchemaTag
                         kind="req"
-                        label="REQ name"
+                        label="REQ description"
                         show={showSchema}
                       />
                     ) : null}
-                    {project.role ? (
+                    {project.url ? (
                       <>
                         {" "}
-                        <span
-                          className="cv-item-meta"
-                          data-opt="projects[].role"
-                        >
-                          &mdash; {project.role}
-                        </span>
-                        <SchemaTag
-                          kind="opt"
-                          label="OPT role"
-                          show={showSchema}
-                        />
-                      </>
-                    ) : null}
-                  </div>
-                  {project.dateRange ? (
-                    <div
-                      className="cv-role-dates"
-                      data-opt="projects[].dateRange"
-                    >
-                      {project.dateRange}
-                      <SchemaTag
-                        kind="opt"
-                        label="OPT dateRange"
-                        show={showSchema}
-                      />
-                    </div>
-                  ) : null}
-                </div>
-                <p data-req={isFirst ? "projects[].description" : undefined}>
-                  {project.description}
-                  {isFirst ? (
-                    <SchemaTag
-                      kind="req"
-                      label="REQ description"
-                      show={showSchema}
-                    />
-                  ) : null}
-                  {project.url ? (
-                    <>
-                      {" "}
-                      <span data-opt="projects[].url">
-                        (
-                        <a href={project.url}>
-                          {formatUrlDisplay(project.url)}
-                        </a>
-                        )
-                        <SchemaTag
-                          kind="opt"
-                          label="OPT url"
-                          show={showSchema}
-                        />
-                      </span>
-                    </>
-                  ) : null}
-                </p>
-                {project.highlights && project.highlights.length > 0 ? (
-                  <ul className="cv-bullets" data-opt="projects[].highlights">
-                    {project.highlights.map((highlight, hIdx) => (
-                      <li key={highlight}>
-                        {highlight}
-                        {hIdx === 0 ? (
+                        <span data-opt="projects[].url">
+                          (
+                          <a href={project.url}>
+                            {formatUrlDisplay(project.url)}
+                          </a>
+                          )
                           <SchemaTag
                             kind="opt"
-                            label="OPT highlights[]"
+                            label="OPT url"
                             show={showSchema}
                           />
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {project.note ? (
-                  <p className="cv-clarifier" data-opt="projects[].note">
-                    {project.note}
-                    <SchemaTag kind="opt" label="OPT note" show={showSchema} />
+                        </span>
+                      </>
+                    ) : null}
                   </p>
-                ) : null}
-              </div>
-            );
-          })}
+                  {project.highlights && project.highlights.length > 0 ? (
+                    <ul className="cv-bullets" data-opt="projects[].highlights">
+                      {project.highlights.map((highlight, hIdx) => (
+                        <li key={highlight}>
+                          {highlight}
+                          {hIdx === 0 ? (
+                            <SchemaTag
+                              kind="opt"
+                              label="OPT highlights[]"
+                              show={showSchema}
+                            />
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {project.note ? (
+                    <p className="cv-clarifier" data-opt="projects[].note">
+                      {project.note}
+                      <SchemaTag
+                        kind="opt"
+                        label="OPT note"
+                        show={showSchema}
+                      />
+                    </p>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
         </section>
       );
     }
@@ -570,70 +590,77 @@ function renderBuiltInSection(
               show={showSchema}
             />
           </h2>
-          {education.map((edu, idx) => {
-            const isFirst = idx === 0;
-            return (
-              <div
-                key={`${edu.degree}-${edu.institution}`}
-                className="cv-item"
-                data-req={isFirst ? "education[]" : undefined}
-              >
-                <div className="cv-item-header">
-                  <div>
-                    <span
-                      className="cv-item-title"
-                      data-req={isFirst ? "education[].degree" : undefined}
-                    >
-                      {edu.degree}
-                    </span>
-                    {isFirst ? (
-                      <SchemaTag
-                        kind="req"
-                        label="REQ degree"
-                        show={showSchema}
-                      />
-                    ) : null}{" "}
-                    &mdash;{" "}
-                    <span
-                      data-req={isFirst ? "education[].institution" : undefined}
-                    >
-                      {edu.institution}
-                    </span>
-                    {isFirst ? (
-                      <SchemaTag
-                        kind="req"
-                        label="REQ institution"
-                        show={showSchema}
-                      />
+          <div className="cv-section-body">
+            {education.map((edu, idx) => {
+              const isFirst = idx === 0;
+              return (
+                <div
+                  key={`${edu.degree}-${edu.institution}`}
+                  className="cv-item"
+                  data-req={isFirst ? "education[]" : undefined}
+                >
+                  <div className="cv-item-header">
+                    <div>
+                      <span
+                        className="cv-item-title"
+                        data-req={isFirst ? "education[].degree" : undefined}
+                      >
+                        {edu.degree}
+                      </span>
+                      {isFirst ? (
+                        <SchemaTag
+                          kind="req"
+                          label="REQ degree"
+                          show={showSchema}
+                        />
+                      ) : null}{" "}
+                      &mdash;{" "}
+                      <span
+                        data-req={
+                          isFirst ? "education[].institution" : undefined
+                        }
+                      >
+                        {edu.institution}
+                      </span>
+                      {isFirst ? (
+                        <SchemaTag
+                          kind="req"
+                          label="REQ institution"
+                          show={showSchema}
+                        />
+                      ) : null}
+                    </div>
+                    {edu.dateRange ? (
+                      <div
+                        className="cv-role-dates"
+                        data-opt="education[].dateRange"
+                      >
+                        {edu.dateRange}
+                        <SchemaTag
+                          kind="opt"
+                          label="OPT dateRange"
+                          show={showSchema}
+                        />
+                      </div>
                     ) : null}
                   </div>
-                  {edu.dateRange ? (
+                  {edu.details ? (
                     <div
-                      className="cv-role-dates"
-                      data-opt="education[].dateRange"
+                      className="cv-item-meta"
+                      data-opt="education[].details"
                     >
-                      {edu.dateRange}
+                      {edu.details}
                       <SchemaTag
                         kind="opt"
-                        label="OPT dateRange"
+                        label="OPT details"
                         show={showSchema}
                       />
                     </div>
                   ) : null}
                 </div>
-                {edu.details ? (
-                  <div className="cv-item-meta" data-opt="education[].details">
-                    {edu.details}
-                    <SchemaTag
-                      kind="opt"
-                      label="OPT details"
-                      show={showSchema}
-                    />
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </section>
       );
     }
@@ -658,63 +685,73 @@ function renderBuiltInSection(
               show={showSchema}
             />
           </h2>
-          {certifications.map((cert, idx) => {
-            const isFirst = idx === 0;
-            return (
-              <div
-                key={cert.name}
-                className="cv-item"
-                data-req={isFirst ? "certifications[]" : undefined}
-              >
-                <span
-                  className="cv-item-title"
-                  data-req={isFirst ? "certifications[].name" : undefined}
+          <div className="cv-section-body">
+            {certifications.map((cert, idx) => {
+              const isFirst = idx === 0;
+              return (
+                <div
+                  key={cert.name}
+                  className="cv-item"
+                  data-req={isFirst ? "certifications[]" : undefined}
                 >
-                  {cert.name}
-                </span>
-                {isFirst ? (
-                  <SchemaTag kind="req" label="REQ name" show={showSchema} />
-                ) : null}
-                {cert.issuer ? (
-                  <>
-                    {" "}
-                    <span
-                      className="cv-item-meta"
-                      data-opt="certifications[].issuer"
-                    >
-                      &mdash; {cert.issuer}
-                    </span>
-                    <SchemaTag
-                      kind="opt"
-                      label="OPT issuer"
-                      show={showSchema}
-                    />
-                  </>
-                ) : null}
-                {cert.date ? (
-                  <>
-                    {" "}
-                    <span
-                      className="cv-item-meta"
-                      data-opt="certifications[].date"
-                    >
-                      ({cert.date})
-                    </span>
-                    <SchemaTag kind="opt" label="OPT date" show={showSchema} />
-                  </>
-                ) : null}
-                {cert.note ? (
-                  <div
-                    className="cv-clarifier"
-                    data-opt="certifications[].note"
+                  <span
+                    className="cv-item-title"
+                    data-req={isFirst ? "certifications[].name" : undefined}
                   >
-                    {cert.note}
-                    <SchemaTag kind="opt" label="OPT note" show={showSchema} />
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
+                    {cert.name}
+                  </span>
+                  {isFirst ? (
+                    <SchemaTag kind="req" label="REQ name" show={showSchema} />
+                  ) : null}
+                  {cert.issuer ? (
+                    <>
+                      {" "}
+                      <span
+                        className="cv-item-meta"
+                        data-opt="certifications[].issuer"
+                      >
+                        &mdash; {cert.issuer}
+                      </span>
+                      <SchemaTag
+                        kind="opt"
+                        label="OPT issuer"
+                        show={showSchema}
+                      />
+                    </>
+                  ) : null}
+                  {cert.date ? (
+                    <>
+                      {" "}
+                      <span
+                        className="cv-item-meta"
+                        data-opt="certifications[].date"
+                      >
+                        ({cert.date})
+                      </span>
+                      <SchemaTag
+                        kind="opt"
+                        label="OPT date"
+                        show={showSchema}
+                      />
+                    </>
+                  ) : null}
+                  {cert.note ? (
+                    <div
+                      className="cv-clarifier"
+                      data-opt="certifications[].note"
+                    >
+                      {cert.note}
+                      <SchemaTag
+                        kind="opt"
+                        label="OPT note"
+                        show={showSchema}
+                      />
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
         </section>
       );
     }
@@ -747,164 +784,185 @@ function renderCustomSection(section: CustomSection, showSchema: boolean) {
         <SchemaTag kind="opt" label="OPT customSections[]" show={showSchema} />
       </h2>
 
-      {section.intro ? (
-        <p className="cv-custom-intro" data-opt="customSections[].intro">
-          {section.intro}
-          <SchemaTag kind="opt" label="OPT intro" show={showSchema} />
-        </p>
-      ) : null}
-
-      {section.kind === "prose" ? (
-        <div className="cv-prose-block">
-          {section.pullQuote ? (
-            <p className="cv-prose-quote" data-opt="customSections[].pullQuote">
-              {section.pullQuote}
-              <SchemaTag kind="opt" label="OPT pullQuote" show={showSchema} />
-            </p>
-          ) : null}
-          <p data-req="customSections[].body">
-            {section.body}
-            <SchemaTag kind="req" label="REQ body" show={showSchema} />
+      <div className="cv-section-body">
+        {section.intro ? (
+          <p className="cv-custom-intro" data-opt="customSections[].intro">
+            {section.intro}
+            <SchemaTag kind="opt" label="OPT intro" show={showSchema} />
           </p>
-        </div>
-      ) : null}
+        ) : null}
 
-      {section.kind === "keyValue" ? (
-        <div className="cv-kv-grid" data-req="customSections[].entries">
-          {section.entries.map((entry, idx) => {
-            const isFirst = idx === 0;
-            return (
-              <Fragment key={`${entry.label}-${entry.value}`}>
-                <div
-                  className="cv-kv-label"
-                  data-req={
-                    isFirst ? "customSections[].entries[].label" : undefined
-                  }
-                >
-                  {entry.label}
-                  {isFirst ? (
-                    <SchemaTag kind="req" label="REQ label" show={showSchema} />
-                  ) : null}
-                </div>
-                <div
-                  data-req={
-                    isFirst ? "customSections[].entries[].value" : undefined
-                  }
-                >
-                  {entry.value}
-                  {isFirst ? (
-                    <SchemaTag kind="req" label="REQ value" show={showSchema} />
-                  ) : null}
-                </div>
-              </Fragment>
-            );
-          })}
-        </div>
-      ) : null}
+        {section.kind === "prose" ? (
+          <div className="cv-prose-block">
+            {section.pullQuote ? (
+              <p
+                className="cv-prose-quote"
+                data-opt="customSections[].pullQuote"
+              >
+                {section.pullQuote}
+                <SchemaTag kind="opt" label="OPT pullQuote" show={showSchema} />
+              </p>
+            ) : null}
+            <p data-req="customSections[].body">
+              {section.body}
+              <SchemaTag kind="req" label="REQ body" show={showSchema} />
+            </p>
+          </div>
+        ) : null}
 
-      {section.kind === "cards" ? (
-        <div className="cv-card-list" data-req="customSections[].entries">
-          {section.entries.map((entry, idx) => {
-            const isFirst = idx === 0;
-            return (
-              <div key={entry.title} className="cv-card">
-                <div className="cv-card-header">
-                  <span
-                    className="cv-card-title"
+        {section.kind === "keyValue" ? (
+          <div className="cv-kv-grid" data-req="customSections[].entries">
+            {section.entries.map((entry, idx) => {
+              const isFirst = idx === 0;
+              return (
+                <Fragment key={`${entry.label}-${entry.value}`}>
+                  <div
+                    className="cv-kv-label"
                     data-req={
-                      isFirst ? "customSections[].entries[].title" : undefined
+                      isFirst ? "customSections[].entries[].label" : undefined
                     }
                   >
-                    {entry.title}
-                  </span>
-                  {isFirst ? (
-                    <SchemaTag kind="req" label="REQ title" show={showSchema} />
-                  ) : null}
-                  {entry.badge ? (
-                    <>
-                      <span
-                        className="cv-card-badge"
-                        data-opt="customSections[].entries[].badge"
-                      >
-                        {entry.badge}
-                      </span>
+                    {entry.label}
+                    {isFirst ? (
                       <SchemaTag
-                        kind="opt"
-                        label="OPT badge"
+                        kind="req"
+                        label="REQ label"
                         show={showSchema}
                       />
-                    </>
-                  ) : null}
-                  {entry.url ? (
-                    <span
-                      className="cv-item-meta"
-                      data-opt="customSections[].entries[].url"
-                    >
-                      <a href={entry.url}>{formatUrlDisplay(entry.url)}</a>
-                      <SchemaTag kind="opt" label="OPT url" show={showSchema} />
-                    </span>
-                  ) : null}
-                </div>
-                <p
-                  className="cv-card-summary"
-                  data-req={
-                    isFirst ? "customSections[].entries[].summary" : undefined
-                  }
-                >
-                  {entry.summary}
-                  {isFirst ? (
-                    <SchemaTag
-                      kind="req"
-                      label="REQ summary"
-                      show={showSchema}
-                    />
-                  ) : null}
-                </p>
-                {entry.takeaway ? (
-                  <p
-                    className="cv-card-takeaway"
-                    data-opt="customSections[].entries[].takeaway"
+                    ) : null}
+                  </div>
+                  <div
+                    data-req={
+                      isFirst ? "customSections[].entries[].value" : undefined
+                    }
                   >
-                    {entry.takeawayLabel ? (
+                    {entry.value}
+                    {isFirst ? (
+                      <SchemaTag
+                        kind="req"
+                        label="REQ value"
+                        show={showSchema}
+                      />
+                    ) : null}
+                  </div>
+                </Fragment>
+              );
+            })}
+          </div>
+        ) : null}
+
+        {section.kind === "cards" ? (
+          <div className="cv-card-list" data-req="customSections[].entries">
+            {section.entries.map((entry, idx) => {
+              const isFirst = idx === 0;
+              return (
+                <div key={entry.title} className="cv-card">
+                  <div className="cv-card-header">
+                    <span
+                      className="cv-card-title"
+                      data-req={
+                        isFirst ? "customSections[].entries[].title" : undefined
+                      }
+                    >
+                      {entry.title}
+                    </span>
+                    {isFirst ? (
+                      <SchemaTag
+                        kind="req"
+                        label="REQ title"
+                        show={showSchema}
+                      />
+                    ) : null}
+                    {entry.badge ? (
                       <>
-                        <strong data-opt="customSections[].entries[].takeawayLabel">
-                          {entry.takeawayLabel.endsWith(":")
-                            ? entry.takeawayLabel
-                            : `${entry.takeawayLabel}:`}
-                        </strong>
+                        <span
+                          className="cv-card-badge"
+                          data-opt="customSections[].entries[].badge"
+                        >
+                          {entry.badge}
+                        </span>
                         <SchemaTag
                           kind="opt"
-                          label="OPT takeawayLabel"
+                          label="OPT badge"
                           show={showSchema}
-                        />{" "}
+                        />
                       </>
                     ) : null}
-                    {entry.takeaway}
-                    <SchemaTag
-                      kind="opt"
-                      label="OPT takeaway"
-                      show={showSchema}
-                    />
+                    {entry.url ? (
+                      <span
+                        className="cv-item-meta"
+                        data-opt="customSections[].entries[].url"
+                      >
+                        <a href={entry.url}>{formatUrlDisplay(entry.url)}</a>
+                        <SchemaTag
+                          kind="opt"
+                          label="OPT url"
+                          show={showSchema}
+                        />
+                      </span>
+                    ) : null}
+                  </div>
+                  <p
+                    className="cv-card-summary"
+                    data-req={
+                      isFirst ? "customSections[].entries[].summary" : undefined
+                    }
+                  >
+                    {entry.summary}
+                    {isFirst ? (
+                      <SchemaTag
+                        kind="req"
+                        label="REQ summary"
+                        show={showSchema}
+                      />
+                    ) : null}
                   </p>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
+                  {entry.takeaway ? (
+                    <p
+                      className="cv-card-takeaway"
+                      data-opt="customSections[].entries[].takeaway"
+                    >
+                      {entry.takeawayLabel ? (
+                        <>
+                          <strong data-opt="customSections[].entries[].takeawayLabel">
+                            {entry.takeawayLabel.endsWith(":")
+                              ? entry.takeawayLabel
+                              : `${entry.takeawayLabel}:`}
+                          </strong>
+                          <SchemaTag
+                            kind="opt"
+                            label="OPT takeawayLabel"
+                            show={showSchema}
+                          />{" "}
+                        </>
+                      ) : null}
+                      {entry.takeaway}
+                      <SchemaTag
+                        kind="opt"
+                        label="OPT takeaway"
+                        show={showSchema}
+                      />
+                    </p>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
 
-      {section.kind === "list" ? (
-        <ul className="cv-bullets" data-req="customSections[].items">
-          {section.items.map((item, idx) => (
-            <li key={item}>
-              {item}
-              {idx === 0 ? (
-                <SchemaTag kind="req" label="REQ items[]" show={showSchema} />
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+        {section.kind === "list" ? (
+          <ul className="cv-bullets" data-req="customSections[].items">
+            {section.items.map((item, idx) => (
+              <li key={item}>
+                {item}
+                {idx === 0 ? (
+                  <SchemaTag kind="req" label="REQ items[]" show={showSchema} />
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </section>
   );
 }
@@ -935,25 +993,27 @@ export function GenericTemplate({ cv, showSchema = false }: CvTemplateProps) {
 
       <main className="cv-page">
         <header className="cv-header" data-req="header">
-          <h1 className="cv-name" data-req="header.fullName">
-            {header.fullName}
-            <SchemaTag
-              kind="req"
-              label="REQ header.fullName"
-              show={showSchema}
-            />
-          </h1>
-
-          {header.headline ? (
-            <p className="cv-headline" data-opt="header.headline">
-              {header.headline}
+          <div className="cv-header-identity">
+            <h1 className="cv-name" data-req="header.fullName">
+              {header.fullName}
               <SchemaTag
-                kind="opt"
-                label="OPT header.headline"
+                kind="req"
+                label="REQ header.fullName"
                 show={showSchema}
               />
-            </p>
-          ) : null}
+            </h1>
+
+            {header.headline ? (
+              <p className="cv-headline" data-opt="header.headline">
+                {header.headline}
+                <SchemaTag
+                  kind="opt"
+                  label="OPT header.headline"
+                  show={showSchema}
+                />
+              </p>
+            ) : null}
+          </div>
 
           <div className="cv-contact">
             <span data-req="header.contact.email">
