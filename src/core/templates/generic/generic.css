@@ -1,0 +1,414 @@
+/* =====================================================================
+   1. PAGE & PRINT RULES (Deterministic PDF output)
+   ===================================================================== */
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background: #f3f4f6;
+  color: #111827;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+
+/* =====================================================================
+   2. GENERIC CV DOCUMENT CONTAINER
+   ===================================================================== */
+.cv-page {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 14mm 15mm;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: #1f2937;
+  text-decoration: underline;
+}
+
+/* Header */
+.cv-header {
+  border-bottom: 1.5px solid #111827;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.cv-name {
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cv-headline {
+  font-size: 11pt;
+  color: #374151;
+  margin-top: 2px;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 6px;
+  font-size: 9pt;
+  color: #4b5563;
+}
+
+/* Sections */
+.cv-section {
+  margin-bottom: 14px;
+}
+
+.cv-section-title {
+  font-size: 10.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+/* Lists */
+.cv-bullets {
+  padding-left: 16px;
+  margin-top: 4px;
+}
+
+.cv-bullets li {
+  margin-bottom: 3px;
+}
+
+/* Summary */
+.cv-summary-text {
+  margin-bottom: 6px;
+}
+
+/* Skills */
+.cv-skill-group {
+  margin-bottom: 4px;
+}
+
+.cv-skill-category {
+  font-weight: 600;
+}
+
+/* Experience */
+.cv-role {
+  margin-bottom: 11px;
+  break-inside: avoid;
+}
+
+.cv-role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-role-title {
+  font-size: 10.5pt;
+  font-weight: 700;
+}
+
+.cv-role-company {
+  font-weight: 600;
+  color: #374151;
+}
+
+.cv-role-dates {
+  font-size: 9pt;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.cv-role-meta {
+  font-size: 9pt;
+  color: #4b5563;
+  margin-top: 1px;
+}
+
+.cv-clarifier {
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.cv-date-note {
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #6b7280;
+  text-align: right;
+}
+
+.cv-footer-note {
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* Custom Section Primitives (prose, keyValue, cards, list) */
+.cv-custom-intro {
+  font-size: 9.25pt;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.cv-prose-block {
+  border-left: 2.5px solid #9ca3af;
+  padding-left: 10px;
+  margin-top: 4px;
+}
+
+.cv-prose-quote {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 3px;
+}
+
+.cv-kv-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+
+.cv-kv-label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.cv-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.cv-card {
+  padding: 6px 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 3px;
+  break-inside: avoid;
+}
+
+.cv-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cv-card-title {
+  font-weight: 600;
+}
+
+.cv-card-badge {
+  font-size: 8pt;
+  color: #4b5563;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  padding: 0 5px;
+}
+
+.cv-card-summary {
+  margin-top: 2px;
+}
+
+.cv-card-takeaway {
+  margin-top: 3px;
+  font-size: 9.25pt;
+  color: #374151;
+}
+
+.cv-role-summary {
+  margin-top: 4px;
+}
+
+.cv-role-tech {
+  margin-top: 4px;
+  font-size: 8.5pt;
+  color: #4b5563;
+}
+
+/* Earlier Career (compact) */
+.cv-earlier-intro {
+  font-size: 9.5pt;
+  color: #374151;
+  margin-bottom: 5px;
+}
+
+.cv-earlier-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9.25pt;
+  margin-bottom: 3px;
+  break-inside: avoid;
+}
+
+/* Projects / Education / Certs */
+.cv-item {
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-item-title {
+  font-weight: 600;
+}
+
+.cv-item-meta {
+  font-size: 9pt;
+  color: #4b5563;
+}
+
+/* =====================================================================
+   3. SCHEMA INSPECTION OVERLAY (Mandatory vs Optional visual markers)
+   ===================================================================== */
+.schema-order-box {
+  display: none;
+  max-width: 210mm;
+  margin: 0 auto 14px;
+  padding: 10px 14px;
+  background: #fffbeb;
+  border: 1.5px dashed #d97706;
+  border-radius: 6px;
+  font-size: 8.5pt;
+}
+
+body.show-schema .schema-order-box {
+  display: block;
+}
+
+.schema-order-box pre {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid #fde68a;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 8pt;
+  overflow-x: auto;
+  color: #1f2937;
+}
+
+/* Annotated state (toggled via body.show-schema) */
+body.show-schema [data-req] {
+  outline: 1.5px solid #93c5fd;
+  background-color: rgba(239, 246, 255, 0.45);
+  border-radius: 2px;
+}
+
+body.show-schema [data-opt] {
+  outline: 1.5px dashed #fcd34d;
+  background-color: rgba(255, 251, 235, 0.55);
+  border-radius: 2px;
+}
+
+body.show-schema .cv-section[data-req] {
+  padding: 6px 8px;
+  outline: 1.5px solid #2563eb;
+  background-color: rgba(239, 246, 255, 0.18);
+}
+
+body.show-schema .cv-section[data-opt] {
+  padding: 6px 8px;
+  outline: 1.5px dashed #d97706;
+  background-color: rgba(255, 251, 235, 0.25);
+}
+
+.tag {
+  display: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 7pt;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 4px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.show-schema .tag {
+  display: inline-block;
+}
+
+.tag-req {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+}
+
+.tag-opt {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px dashed #f59e0b;
+}
+
+/* Print mode always renders the clean CV without schema chrome */
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .schema-order-box,
+  body.show-schema .schema-order-box {
+    display: none;
+  }
+
+  .cv-page {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+
+  body.show-schema [data-req],
+  body.show-schema [data-opt],
+  body.show-schema .cv-section[data-req],
+  body.show-schema .cv-section[data-opt] {
+    outline: none;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .tag,
+  body.show-schema .tag {
+    display: none;
+  }
+}
