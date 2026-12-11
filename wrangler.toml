@@ -1,0 +1,14 @@
+name = "tlcv"
+compatibility_date = "2026-01-01"
+# Phase 6 Cloudflare Workers entry point:
+# main = "src/entry/worker.ts"
+
+[assets]
+directory = "dist/web"
+
+[[r2_buckets]]
+binding = "VAULT_BUCKET"
+bucket_name = "tlcv-vault"
+
+[browser]
+binding = "BROWSER"
