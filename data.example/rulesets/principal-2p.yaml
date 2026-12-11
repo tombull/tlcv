@@ -1,0 +1,30 @@
+name: Principal Engineer (2-Page)
+description: Balanced 2-page executive/principal technical CV emphasizing systems architecture, leadership impact, and compressed earlier career history.
+template: generic
+defaultSectionOrder:
+  - summary
+  - skills
+  - experience
+  - earlierCareer
+  - projects
+  - education
+  - certifications
+directives: |
+  Target a crisp, scannable 2-page CV suitable for Principal Engineer, Staff+ Architect, or VP/Head of Engineering roles.
+  - Prioritize concrete, quantified outcomes and architectural trade-offs over generic responsibility lists.
+  - Compress roles older than 10 years into `earlierCareer` unless directly relevant to the target opportunity.
+  - Preserve exact dates and factual details from the career vault; never invent metrics, titles, or timelines.
+  - Include concise clarifiers (`note`, `dateNote`) where contract-to-perm transitions or acquisitions add helpful context.
+deterministicRules:
+  maxPages: 2
+  requiredSections:
+    - summary
+    - experience
+  strictDateFidelity: true
+fuzzyRules:
+  - id: impact-first-bullets
+    description: Achievement bullets lead with measurable impact or concrete technical outcomes.
+    criterion: At least 80% of experience achievement bullets state a specific outcome, scale metric, or concrete system change rather than passive duties.
+  - id: no-fluff-tone
+    description: Direct, grounded, principal-level voice without buzzword padding.
+    criterion: Summary and role descriptions avoid empty clichés (e.g. "passionate rockstar", "synergy") and remain specific to the candidate's actual work.

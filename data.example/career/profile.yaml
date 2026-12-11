@@ -1,0 +1,43 @@
+fullName: Alex Mercer
+email: alex.mercer@example.com
+phone: "+44 7700 900123"
+location: London, UK (Hybrid / Remote)
+links:
+  - label: github.com/example
+    url: https://github.com/example
+  - label: linkedin.com/in/example
+    url: https://linkedin.com/in/example
+note: "Right to work in UK & EU · Open to permanent, contract, or fractional roles"
+skills:
+  - category: Architecture & Systems
+    items:
+      - Distributed Systems
+      - Event-Driven Design
+      - Cloud Migration
+      - API Design
+  - category: Leadership & Delivery
+    items:
+      - Technical Strategy
+      - Org Design
+      - Hiring & Mentoring
+      - Stakeholder Alignment
+  - category: Technologies
+    items:
+      - TypeScript
+      - Python
+      - Go
+      - PostgreSQL
+      - Kafka
+      - Kubernetes
+      - Cloudflare
+      - AWS
+education:
+  - degree: BSc (Hons) Computer Science
+    institution: University of Bristol
+    dateRange: "1998 – 2001"
+    details: "First-Class Honours; thesis on fault-tolerant distributed consensus."
+certifications:
+  - name: "AWS Certified Solutions Architect – Professional"
+    issuer: Amazon Web Services
+    date: "2023"
+    note: "Renewed 2023; originally certified 2019."

@@ -1,0 +1,235 @@
+{
+  "header": {
+    "fullName": "Alex Mercer",
+    "headline": "Principal Systems Architect & Engineering Leader",
+    "contact": {
+      "email": "alex.mercer@example.com",
+      "phone": "+44 7700 900123",
+      "location": "London, UK (Hybrid / Remote)",
+      "links": [
+        {
+          "label": "github.com/example",
+          "url": "https://github.com/example"
+        },
+        {
+          "label": "linkedin.com/in/example",
+          "url": "https://linkedin.com/in/example"
+        }
+      ]
+    },
+    "note": "Right to work in UK & EU · Open to permanent, contract, or fractional roles"
+  },
+  "summary": {
+    "text": "Engineering leader and hands-on architect with 25 years of experience delivering high-reliability distributed platforms, modernizing legacy estates, and scaling multidisciplinary engineering teams across fintech, media, and SaaS.",
+    "highlights": [
+      "Led platform modernization reducing infrastructure costs by 38% while doubling peak throughput.",
+      "Built and mentored engineering organizations from 6 to 45+ across multiple geographies."
+    ]
+  },
+  "skills": {
+    "groups": [
+      {
+        "category": "Architecture & Systems",
+        "items": [
+          "Distributed Systems",
+          "Event-Driven Design",
+          "Cloud Migration",
+          "API Design"
+        ]
+      },
+      {
+        "category": "Leadership & Delivery",
+        "items": [
+          "Technical Strategy",
+          "Org Design",
+          "Hiring & Mentoring",
+          "Stakeholder Alignment"
+        ]
+      },
+      {
+        "category": "Technologies",
+        "items": [
+          "TypeScript",
+          "Python",
+          "Go",
+          "PostgreSQL",
+          "Kafka",
+          "Kubernetes",
+          "Cloudflare",
+          "AWS"
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "title": "Principal Engineer",
+      "company": "Acme Financial Systems",
+      "startDate": "2021-03",
+      "dateNote": "2021–2022 contract, 2022–present perm",
+      "location": "London, UK",
+      "companyContext": "Series C payments platform, 140 engineers",
+      "note": "Note: Acquired by GlobalPay in 2024; retained to lead post-merger platform integration.",
+      "summary": "Technical authority for core settlement and ledger services, partnering directly with the CTO and product leadership on multi-year architecture.",
+      "achievements": [
+        "Re-architected real-time settlement pipeline to handle 12,000 TPS with zero-downtime migrations.",
+        "Introduced architectural decision records (ADRs) and automated contract testing across 9 domain teams."
+      ],
+      "technologies": ["TypeScript", "Go", "PostgreSQL", "Kafka", "AWS ECS"]
+    },
+    {
+      "title": "Head of Engineering",
+      "company": "Northstar Media Tech",
+      "startDate": "2015-06",
+      "endDate": "2021-02",
+      "achievements": [
+        "Scaled the platform engineering group from 8 to 32 engineers across London and Lisbon.",
+        "Delivered global video-ingestion rewrite, cutting publish latency from 18 minutes to under 90 seconds."
+      ]
+    }
+  ],
+  "earlierCareer": {
+    "intro": "Prior roles spanning agency delivery, telecoms infrastructure, and early web platforms:",
+    "roles": [
+      {
+        "title": "Lead Software Engineer",
+        "company": "Vanguard Telecoms",
+        "dateRange": "2009 – 2015",
+        "note": "Core billing & provisioning APIs"
+      },
+      {
+        "title": "Senior Developer",
+        "company": "Meridian Digital Agency",
+        "dateRange": "2001 – 2009",
+        "note": "High-traffic retail & publishing platforms"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "OpenLedger Validator",
+      "role": "Creator & Maintainer",
+      "dateRange": "2023 – Present",
+      "description": "Open-source double-entry ledger verification toolkit adopted by 40+ startups.",
+      "url": "https://github.com/example/openledger",
+      "highlights": ["Featured at FinTech Architecture Summit 2024."],
+      "note": "Independent open-source project developed outside employer hours."
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc (Hons) Computer Science",
+      "institution": "University of Bristol",
+      "dateRange": "1998 – 2001",
+      "details": "First-Class Honours; thesis on fault-tolerant distributed consensus."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Solutions Architect – Professional",
+      "issuer": "Amazon Web Services",
+      "date": "2023",
+      "note": "Renewed 2023; originally certified 2019."
+    }
+  ],
+  "customSections": [
+    {
+      "id": "point-of-view",
+      "heading": "Point of View",
+      "kind": "prose",
+      "pullQuote": "Most \"scaling problems\" are actually organizational communication problems wearing a distributed-systems disguise.",
+      "body": "Over 25 years, the highest-leverage architectural decisions I have made were almost always deletions: removing unnecessary service boundaries, collapsing brittle abstractions, and giving small teams clear end-to-end ownership before reaching for heavier infrastructure."
+    },
+    {
+      "id": "user-manual",
+      "heading": "User Manual (How I Work)",
+      "kind": "keyValue",
+      "intro": "A short operating guide to de-risk working together from day one:",
+      "entries": [
+        {
+          "label": "Communication",
+          "value": "Async writing first (short RFCs, crisp decision docs); synchronous calls reserved for high-ambiguity debates."
+        },
+        {
+          "label": "Best Environment",
+          "value": "High-trust teams with messy, real-world constraints where technical strategy and hands-on execution stay close."
+        },
+        {
+          "label": "Known Blind Spots",
+          "value": "Can over-index on long-term elegance during early discovery; I rely on strong product partners to keep prototypes scrappy."
+        }
+      ]
+    },
+    {
+      "id": "artifacts",
+      "heading": "Selected Artifacts & Proof of Work",
+      "kind": "cards",
+      "entries": [
+        {
+          "title": "Zero-Downtime Ledger Migration Teardown",
+          "badge": "Architecture Write-up",
+          "url": "https://example.com/ledger-teardown",
+          "summary": "Detailed post-implementation breakdown of dual-writing and reconciling 400M financial records without halting settlement."
+        },
+        {
+          "title": "Latency Budget Simulator",
+          "badge": "Live Tool",
+          "url": "https://example.com/latency-sim",
+          "summary": "Interactive browser tool built to help product and engineering teams reason about tail-latency amplification in fan-out services."
+        }
+      ]
+    },
+    {
+      "id": "anti-cv",
+      "heading": "Notable Failures (The Anti-CV)",
+      "kind": "cards",
+      "entries": [
+        {
+          "title": "Premature Multi-Region Active-Active Rewrite",
+          "badge": "2018 Bet",
+          "summary": "Spent 6 months building active-active database replication for a resilience requirement that turned out to be hypothetical; rolled back after operational complexity outpaced team bandwidth.",
+          "takeawayLabel": "Lesson",
+          "takeaway": "Verify the actual business cost of 5 minutes of regional failover before paying the permanent tax of distributed consensus."
+        }
+      ]
+    },
+    {
+      "id": "side-quests",
+      "heading": "Side Quests & Rabbit Holes",
+      "kind": "cards",
+      "entries": [
+        {
+          "title": "E-Ink Weather & Transit Wall Display",
+          "badge": "Hardware / ESP32",
+          "url": "https://github.com/example/eink-board",
+          "summary": "Solar-assisted low-power e-paper dashboard running for 9 months per charge, built to explore embedded Rust and ultra-low-power telemetry."
+        }
+      ]
+    },
+    {
+      "id": "speaking",
+      "heading": "Speaking & Community",
+      "kind": "list",
+      "items": [
+        "Regular speaker on legacy modernization and pragmatic architecture (QCon London, LeadDev).",
+        "Languages: English (Native), French (Conversational)."
+      ]
+    }
+  ],
+  "sectionOrder": [
+    "summary",
+    "custom:point-of-view",
+    "skills",
+    "experience",
+    "earlierCareer",
+    "custom:artifacts",
+    "projects",
+    "custom:user-manual",
+    "custom:anti-cv",
+    "custom:side-quests",
+    "education",
+    "certifications",
+    "custom:speaking"
+  ],
+  "footerNote": "References and extended 25-year project portfolio available on request."
+}
