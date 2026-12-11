@@ -23,14 +23,14 @@ By the end of Phase 1:
 ```text
 tlcv/
 ├── data/                           # Gitignored local personal vault (separate private Git repo)
-├── data.example/                   # Committed fictional sample vault (Alex Mercer)
+├── data.example/                   # Committed fictional sample vault (Samantha Example)
 │   ├── career/
 │   │   ├── profile.yaml
 │   │   ├── roles/
-│   │   │   ├── 2021-acme.md
-│   │   │   └── 2015-northstar.md
+│   │   │   ├── 2021-example-widgets.md
+│   │   │   └── 2015-pretend-media.md
 │   │   └── entries/
-│   │       ├── ledger-migration.md
+│   │       ├── widget-migration.md
 │   │       └── multi-region-failure.md
 │   ├── rulesets/
 │   │   └── principal-2p.yaml
@@ -153,11 +153,11 @@ Matches [cv_template_example.html](../../project/cv_template_example.html) exact
 - **`profile.yaml`** (`ProfileSchema`):
   - `fullName`, `email`, `phone?`, `location?`, `links?`, `note?`, `education?`, `certifications?`, `skills?` (reusing the CV sub-schemas).
 - **`roles/*.md`** (`RoleFrontmatterSchema`):
-  - Canonical `id` is derived from the filename slug (`career/roles/2021-acme.md` → `"2021-acme"`).
+  - Canonical `id` is derived from the filename slug (`career/roles/2021-example-widgets.md` → `"2021-example-widgets"`).
   - Frontmatter: `company` *(Req)*, `title` *(Req)*, `startDate: PartialDate` *(Req)*, `endDate?: PartialDate`, `dateNote?`, `location?`, `companyContext?`, `note?`, `skills?: string[]`, `tags?: string[]`.
   - Body: free-form Markdown (achievements, context, notes).
 - **`entries/*.md`** (`EntryFrontmatterSchema`):
-  - Canonical `id` is derived from the filename slug (`career/entries/ledger-migration.md` → `"ledger-migration"`).
+  - Canonical `id` is derived from the filename slug (`career/entries/widget-migration.md` → `"widget-migration"`).
   - Frontmatter: `title` *(Req)*, `kind?: "anecdote" | "project" | "achievement" | "skill-cluster" | "artifact" | "failure" | "side-quest" | "note"`, `roleIds?: string[]`, `dateFuzzy?: string` *(free-form fuzzy date allowed)*, `tags?: string[]`, `url?: string`, `needsRefinement?: boolean` (default `false`).
   - Body: free-form Markdown.
 
@@ -181,7 +181,7 @@ export interface VaultStore {
   delete(path: string): Promise<void>;
 }
 ```
-- All paths are logical POSIX-style relative paths (e.g. `career/roles/2021-acme.md`).
+- All paths are logical POSIX-style relative paths (e.g. `career/roles/2021-example-widgets.md`).
 - `LocalFsVaultStore` resolves paths against `rootDir`, strictly rejects `..` traversal or absolute paths, returns `null` on `ENOENT` for `read`, recursively lists files under `prefix` sorted lexicographically, and creates parent directories automatically on `write`.
 
 ### 4.2 Pure-JS Frontmatter Parser (`frontmatter.ts`)

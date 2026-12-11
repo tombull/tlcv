@@ -82,7 +82,7 @@ describe("CvDocumentSchema and sample-full/cv.json", () => {
     const parsed = CvDocumentSchema.safeParse(JSON.parse(raw));
     expect(parsed.success).toBe(true);
     if (parsed.success) {
-      expect(parsed.data.header.fullName).toBe("Alex Mercer");
+      expect(parsed.data.header.fullName).toBe("Samantha Example");
       expect(parsed.data.experience).toHaveLength(2);
       expect(parsed.data.customSections).toHaveLength(6);
       expect(parsed.data.sectionOrder).toContain("custom:point-of-view");
@@ -124,7 +124,7 @@ describe("CvDocumentSchema and sample-full/cv.json", () => {
         id: "talks",
         heading: "Speaking",
         kind: "list",
-        items: ["QCon London 2024"],
+        items: ["ExampleConf 2024"],
       },
     ];
 
@@ -184,15 +184,15 @@ describe("CvDocumentSchema and sample-full/cv.json", () => {
   it("rejects duplicate customSections ids", () => {
     const doc = {
       header: {
-        fullName: "Alex Mercer",
-        contact: { email: "alex@example.com" },
+        fullName: "Samantha Example",
+        contact: { email: "samantha.example@example.com" },
       },
       experience: [
         {
-          title: "Principal Engineer",
-          company: "Acme",
+          title: "Chief Widget Architect",
+          company: "Example Widget Corp",
           startDate: "2021-03",
-          achievements: ["Built things."],
+          achievements: ["Built imaginary widgets."],
         },
       ],
       customSections: [
@@ -232,24 +232,24 @@ describe("Vault, Ruleset, and Output schemas", () => {
     const parsed = ProfileSchema.safeParse(parseYaml(raw));
     expect(parsed.success).toBe(true);
     if (parsed.success) {
-      expect(parsed.data.fullName).toBe("Alex Mercer");
+      expect(parsed.data.fullName).toBe("Samantha Example");
       expect(parsed.data.skills).toHaveLength(3);
     }
   });
 
   it("validates RoleFrontmatterSchema", () => {
     const valid = RoleFrontmatterSchema.safeParse({
-      company: "Acme Financial Systems",
-      title: "Principal Engineer",
+      company: "Example Widget Corp",
+      title: "Chief Widget Architect",
       startDate: "2021-03",
       dateNote: "2021–2022 contract, 2022–present perm",
-      skills: ["TypeScript", "Go"],
+      skills: ["WidgetScript", "GoMock"],
     });
     expect(valid.success).toBe(true);
 
     const invalid = RoleFrontmatterSchema.safeParse({
-      company: "Acme",
-      title: "Engineer",
+      company: "Example Widget Corp",
+      title: "Widget Engineer",
       startDate: "March 2021",
     });
     expect(invalid.success).toBe(false);
@@ -262,9 +262,9 @@ describe("Vault, Ruleset, and Output schemas", () => {
     expect(minimal.needsRefinement).toBe(false);
 
     const fuzzy = EntryFrontmatterSchema.parse({
-      title: "Premature Multi-Region Active-Active Rewrite",
+      title: "Premature Multi-Continent Active-Active Sprocket Rewrite",
       kind: "failure",
-      roleIds: ["2015-northstar"],
+      roleIds: ["2015-pretend-media"],
       dateFuzzy: "Around 2018",
       tags: ["anti-cv"],
       needsRefinement: true,

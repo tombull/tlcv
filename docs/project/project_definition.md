@@ -32,14 +32,14 @@ data/
 ├── career/                  # Master career knowledge base
 │   ├── profile.yaml         # Contact details, links, education, certifications
 │   ├── roles/               # One file per job (YAML frontmatter + Markdown body)
-│   │   └── 2021-acme.md     # Strict metadata (company, title, dates, skills) + prose
+│   │   └── 2021-example-widgets.md  # Strict metadata (company, title, dates, skills) + prose
 │   └── entries/             # Loose anecdotes, projects, tech lists, achievements
 │       └── migration-story.md  # Optionally linked to a role; may be fuzzy/incomplete
 ├── rulesets/                # Reusable CV profiles & generation directives
 │   ├── principal-2p.yaml    # Template, deterministic rules, fuzzy judge criteria
 │   └── executive-1p.yaml
 └── outputs/                 # Saved final CVs (one folder per saved CV)
-    └── acme-vp-eng/
+    └── example-widget-lead/
         ├── cv.json          # Final structured CV document
         ├── request.md       # Original job description / prompt + ad-hoc directives
         └── meta.yaml        # Ruleset used, timestamps, notes

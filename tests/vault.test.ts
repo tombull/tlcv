@@ -35,20 +35,20 @@ afterEach(async () => {
 describe("Pure-JS frontmatter parser and serializer", () => {
   it("round-trips YAML frontmatter and preserves Markdown body", () => {
     const frontmatter = {
-      company: "Acme Financial Systems",
-      title: "Principal Engineer",
+      company: "Example Widget Corp",
+      title: "Chief Widget Architect",
       startDate: "2021-03",
       endDate: undefined,
-      skills: ["TypeScript", "Go", "PostgreSQL"],
-      tags: ["fintech", "architecture"],
+      skills: ["WidgetScript", "GoMock", "SprocketQL"],
+      tags: ["widgets", "architecture"],
     };
     const body = [
-      "Technical authority for core settlement services.",
+      "Technical authority for core widget-tallying services.",
       "",
       "## Key Achievements",
       "",
-      "- Re-architected settlement pipeline to 12,000 TPS.",
-      "- Introduced ADRs across 9 teams.",
+      "- Re-architected widget-counting pipeline to 12,000 widgets/sec.",
+      "- Introduced ADRs across 9 imaginary teams.",
       "",
     ].join("\n");
 
@@ -62,11 +62,11 @@ describe("Pure-JS frontmatter parser and serializer", () => {
       RoleFrontmatterSchema,
     );
     expect(parsed.data).toEqual({
-      company: "Acme Financial Systems",
-      title: "Principal Engineer",
+      company: "Example Widget Corp",
+      title: "Chief Widget Architect",
       startDate: "2021-03",
-      skills: ["TypeScript", "Go", "PostgreSQL"],
-      tags: ["fintech", "architecture"],
+      skills: ["WidgetScript", "GoMock", "SprocketQL"],
+      tags: ["widgets", "architecture"],
     });
     expect(parsed.body).toBe(body);
   });
@@ -74,7 +74,7 @@ describe("Pure-JS frontmatter parser and serializer", () => {
   it("handles CRLF line endings cleanly", () => {
     const raw = [
       "---",
-      "title: Zero-Downtime Ledger Migration",
+      "title: Zero-Downtime Widget Migration",
       "kind: artifact",
       'dateFuzzy: "2023"',
       "---",
@@ -87,7 +87,7 @@ describe("Pure-JS frontmatter parser and serializer", () => {
     ].join("\r\n");
 
     const parsed = parseMarkdownWithFrontmatter(raw, EntryFrontmatterSchema);
-    expect(parsed.data.title).toBe("Zero-Downtime Ledger Migration");
+    expect(parsed.data.title).toBe("Zero-Downtime Widget Migration");
     expect(parsed.data.kind).toBe("artifact");
     expect(parsed.data.needsRefinement).toBe(false);
     expect(parsed.body).toBe(
@@ -105,7 +105,7 @@ describe("Pure-JS frontmatter parser and serializer", () => {
 
     expect(() =>
       parseMarkdownWithFrontmatter(
-        "---\ncompany: Acme\ntitle: Engineer\n",
+        "---\ncompany: Example Widget Corp\ntitle: Engineer\n",
         RoleFrontmatterSchema,
       ),
     ).toThrow(/Unterminated YAML frontmatter/i);
@@ -119,7 +119,7 @@ describe("Pure-JS frontmatter parser and serializer", () => {
 
     expect(() =>
       parseMarkdownWithFrontmatter(
-        "---\ncompany: Acme\ntitle: Engineer\nstartDate: March 2021\n---\nBody\n",
+        "---\ncompany: Example Widget Corp\ntitle: Engineer\nstartDate: March 2021\n---\nBody\n",
         RoleFrontmatterSchema,
       ),
     ).toThrow(/Frontmatter validation failed/i);
@@ -135,27 +135,29 @@ describe("LocalFsVaultStore", () => {
     expect(await store.list("missing")).toEqual([]);
     expect(await store.list("")).toEqual([]);
 
-    await store.write("career/roles/2021-acme.md", "acme");
-    await store.write("career/roles/2015-northstar.md", "northstar");
-    await store.write("career/profile.yaml", "fullName: Alex");
+    await store.write("career/roles/2021-example-widgets.md", "widgets");
+    await store.write("career/roles/2015-pretend-media.md", "pretend");
+    await store.write("career/profile.yaml", "fullName: Samantha Example");
     await store.write("rulesets/principal-2p.yaml", "name: Principal");
 
-    expect(await store.read("career/roles/2021-acme.md")).toBe("acme");
+    expect(await store.read("career/roles/2021-example-widgets.md")).toBe(
+      "widgets",
+    );
 
     expect(await store.list("")).toEqual([
       "career/profile.yaml",
-      "career/roles/2015-northstar.md",
-      "career/roles/2021-acme.md",
+      "career/roles/2015-pretend-media.md",
+      "career/roles/2021-example-widgets.md",
       "rulesets/principal-2p.yaml",
     ]);
 
     expect(await store.list("career/roles")).toEqual([
-      "career/roles/2015-northstar.md",
-      "career/roles/2021-acme.md",
+      "career/roles/2015-pretend-media.md",
+      "career/roles/2021-example-widgets.md",
     ]);
 
-    await store.delete("career/roles/2015-northstar.md");
-    expect(await store.read("career/roles/2015-northstar.md")).toBeNull();
+    await store.delete("career/roles/2015-pretend-media.md");
+    expect(await store.read("career/roles/2015-pretend-media.md")).toBeNull();
     // Deleting a non-existent file should not throw
     await expect(
       store.delete("career/roles/does-not-exist.md"),
@@ -173,7 +175,7 @@ describe("LocalFsVaultStore", () => {
       "./career/profile.yaml",
       "career/./profile.yaml",
       "C:/Windows/win.ini",
-      "career\\roles\\2021-acme.md",
+      "career\\roles\\2021-example-widgets.md",
       "career/roles/bad\0name.md",
       "",
     ];
@@ -221,19 +223,22 @@ describe("VaultRepository", () => {
     });
 
     const profile = await repo.getProfile();
-    expect(profile?.fullName).toBe("Alex Mercer");
+    expect(profile?.fullName).toBe("Samantha Example");
 
     const roles = await repo.listRoles();
-    expect(roles.map((r) => r.id)).toEqual(["2015-northstar", "2021-acme"]);
+    expect(roles.map((r) => r.id)).toEqual([
+      "2015-pretend-media",
+      "2021-example-widgets",
+    ]);
 
-    const acme = await repo.getRole("2021-acme");
-    expect(acme?.frontmatter.company).toBe("Acme Financial Systems");
-    expect(acme?.body).toContain("Key Achievements");
+    const widgetsRole = await repo.getRole("2021-example-widgets");
+    expect(widgetsRole?.frontmatter.company).toBe("Example Widget Corp");
+    expect(widgetsRole?.body).toContain("Key Achievements");
 
     const entries = await repo.listEntries();
     expect(entries.map((e) => e.id)).toEqual([
-      "ledger-migration",
       "multi-region-failure",
+      "widget-migration",
     ]);
 
     const rulesets = await repo.listRulesets();
@@ -242,7 +247,7 @@ describe("VaultRepository", () => {
     const output = await repo.getOutput("sample-full");
     expect(output).not.toBeNull();
     expect(output?.slug).toBe("sample-full");
-    expect(output?.cv.header.fullName).toBe("Alex Mercer");
+    expect(output?.cv.header.fullName).toBe("Samantha Example");
     expect(output?.meta.templateId).toBe("generic");
     expect(output?.request.length).toBeGreaterThan(0);
   });
@@ -252,23 +257,23 @@ describe("VaultRepository", () => {
     const repo = new VaultRepository(new LocalFsVaultStore(root));
 
     await repo.saveProfile({
-      fullName: "Jordan Lee",
-      email: "jordan@example.com",
+      fullName: "John Pretend",
+      email: "john.pretend@example.com",
     });
-    expect((await repo.getProfile())?.fullName).toBe("Jordan Lee");
+    expect((await repo.getProfile())?.fullName).toBe("John Pretend");
 
     await repo.saveRole(
-      "2022-beta",
+      "2022-pretend",
       {
-        company: "Beta Corp",
-        title: "Staff Engineer",
+        company: "Pretend Corp",
+        title: "Staff Placeholder Engineer",
         startDate: "2022-01",
       },
-      "Led platform reliability.\n",
+      "Led imaginary platform reliability.\n",
     );
-    const role = await repo.getRole("2022-beta");
-    expect(role?.frontmatter.company).toBe("Beta Corp");
-    expect(role?.body).toBe("Led platform reliability.\n");
+    const role = await repo.getRole("2022-pretend");
+    expect(role?.frontmatter.company).toBe("Pretend Corp");
+    expect(role?.body).toBe("Led imaginary platform reliability.\n");
 
     await repo.saveEntry(
       "cache-outage",
@@ -294,15 +299,15 @@ describe("VaultRepository", () => {
     await repo.saveOutput("draft-1", {
       cv: {
         header: {
-          fullName: "Jordan Lee",
-          contact: { email: "jordan@example.com" },
+          fullName: "John Pretend",
+          contact: { email: "john.pretend@example.com" },
         },
         experience: [
           {
-            title: "Staff Engineer",
-            company: "Beta Corp",
+            title: "Staff Placeholder Engineer",
+            company: "Pretend Corp",
             startDate: "2022-01",
-            achievements: ["Improved uptime to 99.99%."],
+            achievements: ["Improved imaginary uptime to 99.99%."],
           },
         ],
       },
@@ -313,16 +318,16 @@ describe("VaultRepository", () => {
         createdAt: "2026-01-01T00:00:00Z",
         updatedAt: "2026-01-01T00:00:00Z",
       },
-      request: "Target Staff Engineer role.",
+      request: "Target Staff Placeholder Engineer role.",
     });
 
     const saved = await repo.getOutput("draft-1");
-    expect(saved?.cv.header.fullName).toBe("Jordan Lee");
-    expect(saved?.request).toBe("Target Staff Engineer role.");
+    expect(saved?.cv.header.fullName).toBe("John Pretend");
+    expect(saved?.request).toBe("Target Staff Placeholder Engineer role.");
 
-    await repo.deleteRole("2022-beta");
+    await repo.deleteRole("2022-pretend");
     await repo.deleteEntry("cache-outage");
-    expect(await repo.getRole("2022-beta")).toBeNull();
+    expect(await repo.getRole("2022-pretend")).toBeNull();
     expect(await repo.getEntry("cache-outage")).toBeNull();
   });
 

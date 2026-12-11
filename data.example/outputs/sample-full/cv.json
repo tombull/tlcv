@@ -1,133 +1,139 @@
 {
   "header": {
-    "fullName": "Alex Mercer",
-    "headline": "Principal Systems Architect & Engineering Leader",
+    "fullName": "Samantha Example",
+    "headline": "Chief Widget Architect & Fictional Systems Leader",
     "contact": {
-      "email": "alex.mercer@example.com",
-      "phone": "+44 7700 900123",
-      "location": "London, UK (Hybrid / Remote)",
+      "email": "samantha.example@example.com",
+      "phone": "+00 555 010 0199",
+      "location": "Sampleton, Exampleland (Hybrid / Remote)",
       "links": [
         {
-          "label": "github.com/example",
-          "url": "https://github.com/example"
+          "label": "example.com/samantha-code",
+          "url": "https://example.com/samantha-code"
         },
         {
-          "label": "linkedin.com/in/example",
-          "url": "https://linkedin.com/in/example"
+          "label": "example.com/samantha-profile",
+          "url": "https://example.com/samantha-profile"
         }
       ]
     },
-    "note": "Right to work in UK & EU · Open to permanent, contract, or fractional roles"
+    "note": "Right to work across Exampleland & Sampleton · Open to permanent, contract, or imaginary roles"
   },
   "summary": {
-    "text": "Engineering leader and hands-on architect with 25 years of experience delivering high-reliability distributed platforms, modernizing legacy estates, and scaling multidisciplinary engineering teams across fintech, media, and SaaS.",
+    "text": "Fictional engineering leader and hands-on widget architect with 25 years of imaginary experience delivering high-reliability gizmo platforms, modernizing legacy sprockets, and scaling multidisciplinary placeholder teams across widget-tech, pretend-media, and mock-SaaS.",
     "highlights": [
-      "Led platform modernization reducing infrastructure costs by 38% while doubling peak throughput.",
-      "Built and mentored engineering organizations from 6 to 45+ across multiple geographies."
+      "Led platform sprocket modernization reducing imaginary cloud spend by 38% while doubling peak widget throughput.",
+      "Built and mentored example engineering groups from 6 to 45+ across Sampleton and Mockville."
     ]
   },
   "skills": {
     "groups": [
       {
-        "category": "Architecture & Systems",
+        "category": "Widget Architecture",
         "items": [
-          "Distributed Systems",
-          "Event-Driven Design",
-          "Cloud Migration",
-          "API Design"
+          "Distributed Gizmos",
+          "Event-Driven Sprockets",
+          "Cloud Mockups",
+          "API Sketching"
         ]
       },
       {
-        "category": "Leadership & Delivery",
+        "category": "Fictional Leadership",
         "items": [
-          "Technical Strategy",
-          "Org Design",
-          "Hiring & Mentoring",
+          "Placeholder Strategy",
+          "Org Chart Crafting",
+          "Mentoring Examples",
           "Stakeholder Alignment"
         ]
       },
       {
-        "category": "Technologies",
+        "category": "Sample Technologies",
         "items": [
-          "TypeScript",
-          "Python",
-          "Go",
-          "PostgreSQL",
-          "Kafka",
-          "Kubernetes",
-          "Cloudflare",
-          "AWS"
+          "WidgetScript",
+          "MockPy",
+          "GoMock",
+          "SprocketQL",
+          "GizmoQueue",
+          "KubeMock",
+          "EdgeMock",
+          "MockCloud"
         ]
       }
     ]
   },
   "experience": [
     {
-      "title": "Principal Engineer",
-      "company": "Acme Financial Systems",
+      "title": "Chief Widget Architect",
+      "company": "Example Widget Corp",
       "startDate": "2021-03",
       "dateNote": "2021–2022 contract, 2022–present perm",
-      "location": "London, UK",
-      "companyContext": "Series C payments platform, 140 engineers",
-      "note": "Note: Acquired by GlobalPay in 2024; retained to lead post-merger platform integration.",
-      "summary": "Technical authority for core settlement and ledger services, partnering directly with the CTO and product leadership on multi-year architecture.",
+      "location": "Sampleton, Exampleland",
+      "companyContext": "Series Z imaginary widget platform, 140 engineers",
+      "note": "Note: Acquired by MegaPlaceholder Holdings in 2024; retained to lead post-merger sprocket integration.",
+      "summary": "Technical authority for core widget-tallying and sprocket-routing services, partnering directly with the Fictional CTO and product leadership on multi-year architecture.",
       "achievements": [
-        "Re-architected real-time settlement pipeline to handle 12,000 TPS with zero-downtime migrations.",
-        "Introduced architectural decision records (ADRs) and automated contract testing across 9 domain teams."
+        "Re-architected real-time widget-counting pipeline to handle 12,000 widgets/sec with zero-downtime migrations.",
+        "Introduced architectural decision records (ADRs) and automated contract testing across 9 imaginary domain teams."
       ],
-      "technologies": ["TypeScript", "Go", "PostgreSQL", "Kafka", "AWS ECS"]
+      "technologies": [
+        "WidgetScript",
+        "GoMock",
+        "SprocketQL",
+        "GizmoQueue",
+        "MockCloud"
+      ]
     },
     {
-      "title": "Head of Engineering",
-      "company": "Northstar Media Tech",
+      "title": "VP of Imaginary Engineering",
+      "company": "Pretend Broadcasting Labs",
       "startDate": "2015-06",
       "endDate": "2021-02",
       "achievements": [
-        "Scaled the platform engineering group from 8 to 32 engineers across London and Lisbon.",
-        "Delivered global video-ingestion rewrite, cutting publish latency from 18 minutes to under 90 seconds."
+        "Scaled the placeholder platform team from 8 to 32 engineers across Sampleton and Mockville.",
+        "Delivered global sprocket-streaming rewrite, cutting sample publish latency from 18 minutes to under 90 seconds."
       ]
     }
   ],
   "earlierCareer": {
-    "intro": "Prior roles spanning agency delivery, telecoms infrastructure, and early web platforms:",
+    "intro": "Prior fictional roles spanning mock agency delivery, pretend telecoms, and early sample web platforms:",
     "roles": [
       {
-        "title": "Lead Software Engineer",
-        "company": "Vanguard Telecoms",
+        "title": "Lead Placeholder Engineer",
+        "company": "Placeholder Telecoms Ltd",
         "dateRange": "2009 – 2015",
-        "note": "Core billing & provisioning APIs"
+        "note": "Core mock billing & provisioning APIs"
       },
       {
-        "title": "Senior Developer",
-        "company": "Meridian Digital Agency",
+        "title": "Senior Sample Developer",
+        "company": "Fictional Digital Agency",
         "dateRange": "2001 – 2009",
-        "note": "High-traffic retail & publishing platforms"
+        "note": "High-traffic dummy storefront & publishing sites"
       }
     ]
   },
   "projects": [
     {
-      "name": "OpenLedger Validator",
+      "name": "MockLedger Checker",
       "role": "Creator & Maintainer",
       "dateRange": "2023 – Present",
-      "description": "Open-source double-entry ledger verification toolkit adopted by 40+ startups.",
-      "url": "https://github.com/example/openledger",
-      "highlights": ["Featured at FinTech Architecture Summit 2024."],
-      "note": "Independent open-source project developed outside employer hours."
+      "description": "Open-source fictional double-entry widget verification toolkit adopted by 40+ imaginary startups.",
+      "url": "https://example.com/mockledger",
+      "highlights": ["Featured at SampleTech Architecture Summit 2024."],
+      "note": "Independent example project developed outside employer hours."
     }
   ],
   "education": [
     {
-      "degree": "BSc (Hons) Computer Science",
-      "institution": "University of Bristol",
+      "degree": "BSc (Hons) Fictional Computer Science",
+      "institution": "University of Exampletown",
       "dateRange": "1998 – 2001",
-      "details": "First-Class Honours; thesis on fault-tolerant distributed consensus."
+      "details": "First-Class Honours; thesis on fault-tolerant imaginary consensus."
     }
   ],
   "certifications": [
     {
-      "name": "AWS Certified Solutions Architect – Professional",
-      "issuer": "Amazon Web Services",
+      "name": "MockCloud Certified Widget Architect – Professional",
+      "issuer": "MockCloud Services",
       "date": "2023",
       "note": "Renewed 2023; originally certified 2019."
     }
@@ -137,26 +143,26 @@
       "id": "point-of-view",
       "heading": "Point of View",
       "kind": "prose",
-      "pullQuote": "Most \"scaling problems\" are actually organizational communication problems wearing a distributed-systems disguise.",
-      "body": "Over 25 years, the highest-leverage architectural decisions I have made were almost always deletions: removing unnecessary service boundaries, collapsing brittle abstractions, and giving small teams clear end-to-end ownership before reaching for heavier infrastructure."
+      "pullQuote": "Most \"widget scaling problems\" are actually team communication problems wearing a distributed-sprockets disguise.",
+      "body": "Over 25 fictional years, the highest-leverage architectural decisions I have made were almost always deletions: removing unnecessary widget layers, collapsing brittle placeholder abstractions, and giving small teams clear ownership."
     },
     {
       "id": "user-manual",
       "heading": "User Manual (How I Work)",
       "kind": "keyValue",
-      "intro": "A short operating guide to de-risk working together from day one:",
+      "intro": "A short operating guide to de-risk working with a fictional architect from day one:",
       "entries": [
         {
           "label": "Communication",
-          "value": "Async writing first (short RFCs, crisp decision docs); synchronous calls reserved for high-ambiguity debates."
+          "value": "Async writing first (short RFCs, crisp sample decision docs); synchronous calls reserved for high-ambiguity debates."
         },
         {
           "label": "Best Environment",
-          "value": "High-trust teams with messy, real-world constraints where technical strategy and hands-on execution stay close."
+          "value": "High-trust placeholder teams with messy, imaginary constraints where technical strategy and hands-on execution stay close."
         },
         {
           "label": "Known Blind Spots",
-          "value": "Can over-index on long-term elegance during early discovery; I rely on strong product partners to keep prototypes scrappy."
+          "value": "Can over-index on long-term sprocket elegance during early discovery; I rely on strong product partners to keep prototypes scrappy."
         }
       ]
     },
@@ -166,16 +172,16 @@
       "kind": "cards",
       "entries": [
         {
-          "title": "Zero-Downtime Ledger Migration Teardown",
+          "title": "Zero-Downtime Widget Tally Migration Teardown",
           "badge": "Architecture Write-up",
-          "url": "https://example.com/ledger-teardown",
-          "summary": "Detailed post-implementation breakdown of dual-writing and reconciling 400M financial records without halting settlement."
+          "url": "https://example.com/widget-teardown",
+          "summary": "Detailed post-implementation breakdown of dual-writing and reconciling 400M imaginary widget records without halting production."
         },
         {
-          "title": "Latency Budget Simulator",
-          "badge": "Live Tool",
-          "url": "https://example.com/latency-sim",
-          "summary": "Interactive browser tool built to help product and engineering teams reason about tail-latency amplification in fan-out services."
+          "title": "Sprocket Latency Simulator",
+          "badge": "Live Demo",
+          "url": "https://example.com/sprocket-sim",
+          "summary": "Interactive example browser tool built to help mock product and engineering teams reason about tail-latency in fan-out gizmos."
         }
       ]
     },
@@ -185,11 +191,11 @@
       "kind": "cards",
       "entries": [
         {
-          "title": "Premature Multi-Region Active-Active Rewrite",
+          "title": "Premature Multi-Continent Active-Active Sprocket Rewrite",
           "badge": "2018 Bet",
-          "summary": "Spent 6 months building active-active database replication for a resilience requirement that turned out to be hypothetical; rolled back after operational complexity outpaced team bandwidth.",
+          "summary": "Spent 6 imaginary months building active-active widget replication for a resilience requirement that turned out to be hypothetical; rolled back after operational complexity outpaced team bandwidth.",
           "takeawayLabel": "Lesson",
-          "takeaway": "Verify the actual business cost of 5 minutes of regional failover before paying the permanent tax of distributed consensus."
+          "takeaway": "Verify the actual business cost of 5 minutes of failover before paying the permanent tax of distributed consensus."
         }
       ]
     },
@@ -199,10 +205,10 @@
       "kind": "cards",
       "entries": [
         {
-          "title": "E-Ink Weather & Transit Wall Display",
-          "badge": "Hardware / ESP32",
-          "url": "https://github.com/example/eink-board",
-          "summary": "Solar-assisted low-power e-paper dashboard running for 9 months per charge, built to explore embedded Rust and ultra-low-power telemetry."
+          "title": "E-Ink Imaginary Weather & Train Wall Display",
+          "badge": "Hardware / MockMCU",
+          "url": "https://example.com/eink-display",
+          "summary": "Solar-assisted low-power e-paper dashboard running for 9 months per charge, built to explore embedded sample code and ultra-low-power telemetry."
         }
       ]
     },
@@ -211,8 +217,8 @@
       "heading": "Speaking & Community",
       "kind": "list",
       "items": [
-        "Regular speaker on legacy modernization and pragmatic architecture (QCon London, LeadDev).",
-        "Languages: English (Native), French (Conversational)."
+        "Regular speaker on legacy sprocket modernization and pragmatic architecture (ExampleConf Sampleton, MockDev).",
+        "Languages: English (Native), Examplelish (Conversational)."
       ]
     }
   ],
@@ -231,5 +237,5 @@
     "certifications",
     "custom:speaking"
   ],
-  "footerNote": "References and extended 25-year project portfolio available on request."
+  "footerNote": "Fictional references and extended 25-year sample portfolio available on request."
 }

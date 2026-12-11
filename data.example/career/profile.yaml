@@ -1,43 +1,43 @@
-fullName: Alex Mercer
-email: alex.mercer@example.com
-phone: "+44 7700 900123"
-location: London, UK (Hybrid / Remote)
+fullName: Samantha Example
+email: samantha.example@example.com
+phone: "+00 555 010 0199"
+location: Sampleton, Exampleland (Hybrid / Remote)
 links:
-  - label: github.com/example
-    url: https://github.com/example
-  - label: linkedin.com/in/example
-    url: https://linkedin.com/in/example
-note: "Right to work in UK & EU · Open to permanent, contract, or fractional roles"
+  - label: example.com/samantha-code
+    url: https://example.com/samantha-code
+  - label: example.com/samantha-profile
+    url: https://example.com/samantha-profile
+note: "Right to work across Exampleland & Sampleton · Open to permanent, contract, or imaginary roles"
 skills:
-  - category: Architecture & Systems
+  - category: Widget Architecture
     items:
-      - Distributed Systems
-      - Event-Driven Design
-      - Cloud Migration
-      - API Design
-  - category: Leadership & Delivery
+      - Distributed Gizmos
+      - Event-Driven Sprockets
+      - Cloud Mockups
+      - API Sketching
+  - category: Fictional Leadership
     items:
-      - Technical Strategy
-      - Org Design
-      - Hiring & Mentoring
+      - Placeholder Strategy
+      - Org Chart Crafting
+      - Mentoring Examples
       - Stakeholder Alignment
-  - category: Technologies
+  - category: Sample Technologies
     items:
-      - TypeScript
-      - Python
-      - Go
-      - PostgreSQL
-      - Kafka
-      - Kubernetes
-      - Cloudflare
-      - AWS
+      - WidgetScript
+      - MockPy
+      - GoMock
+      - SprocketQL
+      - GizmoQueue
+      - KubeMock
+      - EdgeMock
+      - MockCloud
 education:
-  - degree: BSc (Hons) Computer Science
-    institution: University of Bristol
+  - degree: BSc (Hons) Fictional Computer Science
+    institution: University of Exampletown
     dateRange: "1998 – 2001"
-    details: "First-Class Honours; thesis on fault-tolerant distributed consensus."
+    details: "First-Class Honours; thesis on fault-tolerant imaginary consensus."
 certifications:
-  - name: "AWS Certified Solutions Architect – Professional"
-    issuer: Amazon Web Services
+  - name: "MockCloud Certified Widget Architect – Professional"
+    issuer: MockCloud Services
     date: "2023"
     note: "Renewed 2023; originally certified 2019."

@@ -89,7 +89,7 @@ describe("Hono API", () => {
       meta: { templateId: string };
       request: string;
     };
-    expect(okBody.cv.header.fullName).toBe("Alex Mercer");
+    expect(okBody.cv.header.fullName).toBe("Samantha Example");
     expect(okBody.meta.templateId).toBe("generic");
     expect(typeof okBody.request).toBe("string");
 
@@ -114,7 +114,7 @@ describe("Hono API", () => {
     expect(okRes.headers.get("Content-Type")).toContain("text/html");
     const html = await okRes.text();
     expect(html).toContain(".cv-page");
-    expect(html).toContain("Alex Mercer");
+    expect(html).toContain("Samantha Example");
     expect(html).toContain('class="show-schema"');
 
     const badJsonRes = await app.request("/api/render/html", {

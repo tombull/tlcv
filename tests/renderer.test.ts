@@ -24,17 +24,17 @@ function loadSampleCv(): CvDocument {
 function minimalCv(overrides: Partial<CvDocument> = {}): CvDocument {
   return {
     header: {
-      fullName: "Jane Doe",
+      fullName: "John Pretend",
       contact: {
-        email: "jane@example.com",
+        email: "john.pretend@example.com",
       },
     },
     experience: [
       {
-        title: "Staff Engineer",
-        company: "Example Corp",
+        title: "Staff Placeholder Engineer",
+        company: "Example Widget Corp",
         startDate: "2022-01",
-        achievements: ["Delivered distributed platform."],
+        achievements: ["Delivered imaginary widget platform."],
       },
     ],
     ...overrides,
@@ -79,7 +79,7 @@ describe("resolveSectionOrder", () => {
     const cv = minimalCv({
       summary: { text: "Brief summary." },
       skills: { groups: [{ category: "Langs", items: ["TypeScript"] }] },
-      education: [{ degree: "BSc", institution: "MIT" }],
+      education: [{ degree: "BSc", institution: "University of Exampletown" }],
       customSections: [
         { id: "notes", heading: "Notes", kind: "list", items: ["One"] },
         { id: "pov", heading: "POV", kind: "prose", body: "Simplicity wins." },
@@ -103,7 +103,12 @@ describe("resolveSectionOrder", () => {
       summary: {},
       projects: [],
       customSections: [
-        { id: "speaking", heading: "Speaking", kind: "list", items: ["QCon"] },
+        {
+          id: "speaking",
+          heading: "Speaking",
+          kind: "list",
+          items: ["ExampleConf"],
+        },
       ],
       sectionOrder: [
         "summary",
@@ -153,7 +158,7 @@ describe("renderCvToHtml", () => {
 
     expect(html1).toBe(html2);
     expect(html1.startsWith("<!DOCTYPE html>")).toBe(true);
-    expect(html1).toContain("<title>Alex Mercer — CV</title>");
+    expect(html1).toContain("<title>Samantha Example — CV</title>");
   });
 
   it("renders all built-in sections, formatted dates, clarifiers, and footerNote", () => {
@@ -161,13 +166,13 @@ describe("renderCvToHtml", () => {
     const html = renderCvToHtml(sample);
 
     // Header & contact links
-    expect(html).toContain("Alex Mercer");
+    expect(html).toContain("Samantha Example");
     expect(html).toContain(
-      "Principal Systems Architect &amp; Engineering Leader",
+      "Chief Widget Architect &amp; Fictional Systems Leader",
     );
-    expect(html).toContain("alex.mercer@example.com");
-    expect(html).toContain('href="https://github.com/example"');
-    expect(html).toContain("Right to work in UK &amp; EU");
+    expect(html).toContain("samantha.example@example.com");
+    expect(html).toContain('href="https://example.com/samantha-code"');
+    expect(html).toContain("Right to work across Exampleland &amp; Sampleton");
 
     // Built-in sections
     expect(html).toContain("Professional Summary");
@@ -184,16 +189,16 @@ describe("renderCvToHtml", () => {
 
     // Clarifiers & date notes
     expect(html).toContain("(2021–2022 contract, 2022–present perm)");
-    expect(html).toContain("Acquired by GlobalPay in 2024");
+    expect(html).toContain("Acquired by MegaPlaceholder Holdings in 2024");
     expect(html).toContain(
-      "Independent open-source project developed outside employer hours.",
+      "Independent example project developed outside employer hours.",
     );
     expect(html).toContain("Renewed 2023; originally certified 2019.");
 
     // Footer note
     expect(html).toContain("cv-footer-note");
     expect(html).toContain(
-      "References and extended 25-year project portfolio available on request.",
+      "Fictional references and extended 25-year sample portfolio available on request.",
     );
   });
 
@@ -221,7 +226,7 @@ describe("renderCvToHtml", () => {
 
     // list
     expect(html).toContain('data-section-key="custom:speaking"');
-    expect(html).toContain("QCon London, LeadDev");
+    expect(html).toContain("ExampleConf Sampleton, MockDev");
 
     // Verify interleaved section order in rendered HTML
     const summaryPos = html.indexOf('data-section-key="summary"');
@@ -260,13 +265,13 @@ describe("renderCvToHtml", () => {
   it("escapes special HTML characters in the document title", () => {
     const cv = minimalCv({
       header: {
-        fullName: 'Ada <"Lovelace"> & Co',
-        contact: { email: "ada@example.com" },
+        fullName: 'Fictional <"Example"> & Co',
+        contact: { email: "fictional@example.com" },
       },
     });
     const html = renderCvToHtml(cv);
     expect(html).toContain(
-      "<title>Ada &lt;&quot;Lovelace&quot;&gt; &amp; Co — CV</title>",
+      "<title>Fictional &lt;&quot;Example&quot;&gt; &amp; Co — CV</title>",
     );
   });
 
