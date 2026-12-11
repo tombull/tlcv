@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tlcv — CV Template Reference (All Schema Fields)</title>
+  <style>
+    /* =====================================================================
+       1. PAGE & PRINT RULES (Deterministic PDF output)
+       ===================================================================== */
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: #f3f4f6;
+      color: #111827;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       2. GENERIC CV DOCUMENT CONTAINER
+       ===================================================================== */
+    .cv-page {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 14mm 15mm;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    h1, h2, h3, p, ul {
+      margin: 0;
+    }
+
+    a {
+      color: #1f2937;
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .cv-header {
+      border-bottom: 1.5px solid #111827;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cv-name {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .cv-headline {
+      font-size: 11pt;
+      color: #374151;
+      margin-top: 2px;
+    }
+
+    .cv-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 6px;
+      font-size: 9pt;
+      color: #4b5563;
+    }
+
+    /* Sections */
+    .cv-section {
+      margin-bottom: 14px;
+    }
+
+    .cv-section-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    /* Lists */
+    .cv-bullets {
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+
+    .cv-bullets li {
+      margin-bottom: 3px;
+    }
+
+    /* Summary */
+    .cv-summary-text {
+      margin-bottom: 6px;
+    }
+
+    /* Skills */
+    .cv-skill-group {
+      margin-bottom: 4px;
+    }
+
+    .cv-skill-category {
+      font-weight: 600;
+    }
+
+    /* Experience */
+    .cv-role {
+      margin-bottom: 11px;
+      break-inside: avoid;
+    }
+
+    .cv-role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .cv-role-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+    }
+
+    .cv-role-company {
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .cv-role-dates {
+      font-size: 9pt;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .cv-role-meta {
+      font-size: 9pt;
+      color: #4b5563;
+      margin-top: 1px;
+    }
+
+    .cv-clarifier {
+      font-size: 8.5pt;
+      font-style: italic;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .cv-date-note {
+      font-size: 8.5pt;
+      font-style: italic;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    .cv-footer-note {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 8.5pt;
+      font-style: italic;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    /* Custom Section Primitives (prose, keyValue, cards, list) */
+    .cv-custom-intro {
+      font-size: 9.25pt;
+      color: #4b5563;
+      margin-bottom: 6px;
+    }
+
+    .cv-prose-block {
+      border-left: 2.5px solid #9ca3af;
+      padding-left: 10px;
+      margin-top: 4px;
+    }
+
+    .cv-prose-quote {
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .cv-kv-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 4px 12px;
+      margin-top: 4px;
+    }
+
+    .cv-kv-label {
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .cv-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .cv-card {
+      padding: 6px 8px;
+      border: 1px solid #e5e7eb;
+      border-radius: 3px;
+      break-inside: avoid;
+    }
+
+    .cv-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .cv-card-title {
+      font-weight: 600;
+    }
+
+    .cv-card-badge {
+      font-size: 8pt;
+      color: #4b5563;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 3px;
+      padding: 0 5px;
+    }
+
+    .cv-card-summary {
+      margin-top: 2px;
+    }
+
+    .cv-card-takeaway {
+      margin-top: 3px;
+      font-size: 9.25pt;
+      color: #374151;
+    }
+
+    .cv-role-summary {
+      margin-top: 4px;
+    }
+
+    .cv-role-tech {
+      margin-top: 4px;
+      font-size: 8.5pt;
+      color: #4b5563;
+    }
+
+    /* Earlier Career (compact) */
+    .cv-earlier-intro {
+      font-size: 9.5pt;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .cv-earlier-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 9.25pt;
+      margin-bottom: 3px;
+      break-inside: avoid;
+    }
+
+    /* Projects / Education / Certs */
+    .cv-item {
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+
+    .cv-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .cv-item-title {
+      font-weight: 600;
+    }
+
+    .cv-item-meta {
+      font-size: 9pt;
+      color: #4b5563;
+    }
+
+    /* =====================================================================
+       3. SCHEMA INSPECTION OVERLAY (Mandatory vs Optional visual markers)
+       ===================================================================== */
+    .schema-toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 9pt;
+    }
+
+    .schema-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+
+    .legend-swatch.req {
+      background: #eff6ff;
+      border: 1.5px solid #2563eb;
+    }
+
+    .legend-swatch.opt {
+      background: #fffbeb;
+      border: 1.5px dashed #d97706;
+    }
+
+    .toggle-btn {
+      padding: 5px 10px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .schema-order-box {
+      display: none;
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      padding: 10px 14px;
+      background: #fffbeb;
+      border: 1.5px dashed #d97706;
+      border-radius: 6px;
+      font-size: 8.5pt;
+    }
+
+    body.show-schema .schema-order-box {
+      display: block;
+    }
+
+    .schema-order-box pre {
+      margin: 6px 0 0;
+      padding: 8px 10px;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8pt;
+      overflow-x: auto;
+      color: #1f2937;
+    }
+
+    /* Annotated state (toggled via body.show-schema) */
+    body.show-schema [data-req] {
+      outline: 1.5px solid #93c5fd;
+      background-color: rgba(239, 246, 255, 0.45);
+      border-radius: 2px;
+    }
+
+    body.show-schema [data-opt] {
+      outline: 1.5px dashed #fcd34d;
+      background-color: rgba(255, 251, 235, 0.55);
+      border-radius: 2px;
+    }
+
+    body.show-schema .cv-section[data-req] {
+      padding: 6px 8px;
+      outline: 1.5px solid #2563eb;
+      background-color: rgba(239, 246, 255, 0.18);
+    }
+
+    body.show-schema .cv-section[data-opt] {
+      padding: 6px 8px;
+      outline: 1.5px dashed #d97706;
+      background-color: rgba(255, 251, 235, 0.25);
+    }
+
+    .tag {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7pt;
+      font-weight: 600;
+      padding: 1px 4px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-left: 4px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    body.show-schema .tag {
+      display: inline-block;
+    }
+
+    .tag-req {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+
+    .tag-opt {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px dashed #f59e0b;
+    }
+
+    /* Print mode always renders the clean CV without schema chrome */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .schema-toolbar,
+      .schema-order-box {
+        display: none !important;
+      }
+      .cv-page {
+        box-shadow: none;
+        padding: 0;
+        max-width: none;
+      }
+      [data-req], [data-opt], .cv-section[data-req], .cv-section[data-opt] {
+        outline: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      .tag {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="show-schema">
+
+  <!-- Schema Reference Legend & Toggle (hidden when printing) -->
+  <div class="schema-toolbar">
+    <div class="schema-legend">
+      <strong>Schema Reference View:</strong>
+      <span class="legend-item">
+        <span class="legend-swatch req"></span>
+        <span><strong>REQ</strong> = Mandatory section / field</span>
+      </span>
+      <span class="legend-item">
+        <span class="legend-swatch opt"></span>
+        <span><strong>OPT</strong> = Optional section / field</span>
+      </span>
+    </div>
+    <button class="toggle-btn" id="toggleSchemaBtn" type="button">
+      Hide Schema Annotations
+    </button>
+  </div>
+
+  <!-- Optional Section Ordering Metadata (shown only in schema view) -->
+  <div class="schema-order-box">
+    <div>
+      <strong>Section Ordering</strong>
+      <span class="tag tag-opt">OPT sectionOrder[]</span>
+      &mdash; Controls the exact vertical order of body sections (<code>header</code> is always first; <code>footerNote</code> is always last).
+      Built-in sections use their key (e.g. <code>"experience"</code>); custom sections reference their unique <code>id</code> via <code>"custom:&lt;id&gt;"</code>.
+      If omitted, the renderer uses its default order; any populated section omitted from <code>sectionOrder</code> is appended in default order.
+    </div>
+    <pre>"sectionOrder": [
+  "summary",
+  "custom:point-of-view",
+  "skills",
+  "experience",
+  "earlierCareer",
+  "custom:artifacts",
+  "projects",
+  "custom:user-manual",
+  "custom:anti-cv",
+  "custom:side-quests",
+  "education",
+  "certifications",
+  "custom:speaking"
+]</pre>
+  </div>
+
+  <!-- ===================================================================
+       GENERIC CV DOCUMENT
+       =================================================================== -->
+  <main class="cv-page">
+
+    <!-- 1. HEADER (Mandatory Section) -->
+    <header class="cv-header" data-req="header">
+      <h1 class="cv-name" data-req="header.fullName">
+        Alex Mercer
+        <span class="tag tag-req">REQ header.fullName</span>
+      </h1>
+
+      <p class="cv-headline" data-opt="header.headline">
+        Principal Systems Architect &amp; Engineering Leader
+        <span class="tag tag-opt">OPT header.headline</span>
+      </p>
+
+      <div class="cv-contact">
+        <span data-req="header.contact.email">
+          alex.mercer@example.com
+          <span class="tag tag-req">REQ email</span>
+        </span>
+        <span data-opt="header.contact.phone">
+          +44 7700 900123
+          <span class="tag tag-opt">OPT phone</span>
+        </span>
+        <span data-opt="header.contact.location">
+          London, UK (Hybrid / Remote)
+          <span class="tag tag-opt">OPT location</span>
+        </span>
+        <span data-opt="header.contact.links">
+          <a href="https://github.com/example">github.com/example</a> &middot;
+          <a href="https://linkedin.com/in/example">linkedin.com/in/example</a>
+          <span class="tag tag-opt">OPT links[]</span>
+        </span>
+      </div>
+
+      <p class="cv-clarifier" data-opt="header.note">
+        Right to work in UK &amp; EU &middot; Open to permanent, contract, or fractional roles
+        <span class="tag tag-opt">OPT header.note</span>
+      </p>
+    </header>
+
+    <!-- 2. SUMMARY (Optional Section) -->
+    <section class="cv-section" data-opt="summary">
+      <h2 class="cv-section-title">
+        Professional Summary
+        <span class="tag tag-opt">OPT section: summary</span>
+      </h2>
+
+      <p class="cv-summary-text" data-opt="summary.text">
+        Engineering leader and hands-on architect with 25 years of experience delivering high-reliability distributed platforms, modernizing legacy estates, and scaling multidisciplinary engineering teams across fintech, media, and SaaS.
+        <span class="tag tag-opt">OPT summary.text</span>
+      </p>
+
+      <ul class="cv-bullets" data-opt="summary.highlights">
+        <li>Led platform modernization reducing infrastructure costs by 38% while doubling peak throughput. <span class="tag tag-opt">OPT summary.highlights[]</span></li>
+        <li>Built and mentored engineering organizations from 6 to 45+ across multiple geographies.</li>
+      </ul>
+    </section>
+
+    <!-- 3. CORE SKILLS (Optional Section) -->
+    <section class="cv-section" data-opt="skills">
+      <h2 class="cv-section-title">
+        Core Skills &amp; Competencies
+        <span class="tag tag-opt">OPT section: skills</span>
+      </h2>
+
+      <div class="cv-skill-group" data-req="skills.groups[]">
+        <span class="cv-skill-category" data-req="skills.groups[].category">Architecture &amp; Systems:</span>
+        <span data-req="skills.groups[].items">Distributed Systems, Event-Driven Design, Cloud Migration, API Design</span>
+        <span class="tag tag-req">REQ group.category + items[]</span>
+      </div>
+      <div class="cv-skill-group">
+        <span class="cv-skill-category">Leadership &amp; Delivery:</span>
+        <span>Technical Strategy, Org Design, Hiring &amp; Mentoring, Stakeholder Alignment</span>
+      </div>
+      <div class="cv-skill-group">
+        <span class="cv-skill-category">Technologies:</span>
+        <span>TypeScript, Python, Go, PostgreSQL, Kafka, Kubernetes, Cloudflare, AWS</span>
+      </div>
+    </section>
+
+    <!-- 4. WORK EXPERIENCE (Mandatory Section) -->
+    <section class="cv-section" data-req="experience">
+      <h2 class="cv-section-title">
+        Experience
+        <span class="tag tag-req">REQ section: experience[] (min 1)</span>
+      </h2>
+
+      <!-- Role 1 -->
+      <article class="cv-role" data-req="experience[]">
+        <div class="cv-role-header">
+          <div>
+            <span class="cv-role-title" data-req="experience[].title">Principal Engineer</span>
+            <span class="tag tag-req">REQ title</span>
+            &mdash;
+            <span class="cv-role-company" data-req="experience[].company">Acme Financial Systems</span>
+            <span class="tag tag-req">REQ company</span>
+          </div>
+          <div class="cv-role-dates">
+            <div>
+              <span data-req="experience[].startDate">2021-03</span>
+              &ndash;
+              <span data-opt="experience[].endDate">Present</span>
+              <span class="tag tag-req">REQ startDate</span>
+              <span class="tag tag-opt">OPT endDate</span>
+            </div>
+            <div class="cv-date-note" data-opt="experience[].dateNote">
+              (2021&ndash;2022 contract, 2022&ndash;present perm)
+              <span class="tag tag-opt">OPT dateNote</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-role-meta">
+          <span data-opt="experience[].location">London, UK</span>
+          <span class="tag tag-opt">OPT location</span>
+          &middot;
+          <span data-opt="experience[].companyContext">Series C payments platform, 140 engineers</span>
+          <span class="tag tag-opt">OPT companyContext</span>
+        </div>
+
+        <p class="cv-clarifier" data-opt="experience[].note">
+          Note: Acquired by GlobalPay in 2024; retained to lead post-merger platform integration.
+          <span class="tag tag-opt">OPT note</span>
+        </p>
+
+        <p class="cv-role-summary" data-opt="experience[].summary">
+          Technical authority for core settlement and ledger services, partnering directly with the CTO and product leadership on multi-year architecture.
+          <span class="tag tag-opt">OPT summary</span>
+        </p>
+
+        <ul class="cv-bullets" data-req="experience[].achievements">
+          <li>Re-architected real-time settlement pipeline to handle 12,000 TPS with zero-downtime migrations. <span class="tag tag-req">REQ achievements[] (min 1)</span></li>
+          <li>Introduced architectural decision records (ADRs) and automated contract testing across 9 domain teams.</li>
+        </ul>
+
+        <div class="cv-role-tech" data-opt="experience[].technologies">
+          <strong>Key technologies:</strong> TypeScript, Go, PostgreSQL, Kafka, AWS ECS
+          <span class="tag tag-opt">OPT technologies[]</span>
+        </div>
+      </article>
+
+      <!-- Role 2 (demonstrating optional fields omitted cleanly) -->
+      <article class="cv-role">
+        <div class="cv-role-header">
+          <div>
+            <span class="cv-role-title">Head of Engineering</span>
+            &mdash;
+            <span class="cv-role-company">Northstar Media Tech</span>
+          </div>
+          <div class="cv-role-dates">2015-06 &ndash; 2021-02</div>
+        </div>
+        <ul class="cv-bullets">
+          <li>Scaled the platform engineering group from 8 to 32 engineers across London and Lisbon.</li>
+          <li>Delivered global video-ingestion rewrite, cutting publish latency from 18 minutes to under 90 seconds.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 5. EARLIER CAREER (Optional Section — ideal for 25-year history compression) -->
+    <section class="cv-section" data-opt="earlierCareer">
+      <h2 class="cv-section-title">
+        Earlier Career
+        <span class="tag tag-opt">OPT section: earlierCareer</span>
+      </h2>
+
+      <p class="cv-earlier-intro" data-opt="earlierCareer.intro">
+        Prior roles spanning agency delivery, telecoms infrastructure, and early web platforms:
+        <span class="tag tag-opt">OPT earlierCareer.intro</span>
+      </p>
+
+      <div class="cv-earlier-row" data-req="earlierCareer.roles[]">
+        <div>
+          <strong data-req="earlierCareer.roles[].title">Lead Software Engineer</strong>,
+          <span data-req="earlierCareer.roles[].company">Vanguard Telecoms</span>
+          <span data-opt="earlierCareer.roles[].note">&mdash; Core billing &amp; provisioning APIs</span>
+          <span class="tag tag-req">REQ title, company</span>
+          <span class="tag tag-opt">OPT note</span>
+        </div>
+        <div class="cv-role-dates" data-req="earlierCareer.roles[].dateRange">
+          2009 &ndash; 2015
+          <span class="tag tag-req">REQ dateRange</span>
+        </div>
+      </div>
+
+      <div class="cv-earlier-row">
+        <div>
+          <strong>Senior Developer</strong>, Meridian Digital Agency &mdash; High-traffic retail &amp; publishing platforms
+        </div>
+        <div class="cv-role-dates">2001 &ndash; 2009</div>
+      </div>
+    </section>
+
+    <!-- 6. SELECTED PROJECTS / ADVISORY / PUBLICATIONS (Optional Section) -->
+    <section class="cv-section" data-opt="projects">
+      <h2 class="cv-section-title">
+        Selected Projects &amp; Advisory
+        <span class="tag tag-opt">OPT section: projects[]</span>
+      </h2>
+
+      <div class="cv-item" data-req="projects[]">
+        <div class="cv-item-header">
+          <div>
+            <span class="cv-item-title" data-req="projects[].name">OpenLedger Validator</span>
+            <span class="tag tag-req">REQ name</span>
+            <span class="cv-item-meta" data-opt="projects[].role">&mdash; Creator &amp; Maintainer</span>
+            <span class="tag tag-opt">OPT role</span>
+          </div>
+          <div class="cv-role-dates" data-opt="projects[].dateRange">
+            2023 &ndash; Present
+            <span class="tag tag-opt">OPT dateRange</span>
+          </div>
+        </div>
+        <p data-req="projects[].description">
+          Open-source double-entry ledger verification toolkit adopted by 40+ startups.
+          <span class="tag tag-req">REQ description</span>
+          <span data-opt="projects[].url">(<a href="https://github.com/example/openledger">github.com/example/openledger</a>) <span class="tag tag-opt">OPT url</span></span>
+        </p>
+        <ul class="cv-bullets" data-opt="projects[].highlights">
+          <li>Featured at FinTech Architecture Summit 2024. <span class="tag tag-opt">OPT highlights[]</span></li>
+        </ul>
+        <p class="cv-clarifier" data-opt="projects[].note">
+          Independent open-source project developed outside employer hours.
+          <span class="tag tag-opt">OPT note</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. EDUCATION (Optional Section) -->
+    <section class="cv-section" data-opt="education">
+      <h2 class="cv-section-title">
+        Education
+        <span class="tag tag-opt">OPT section: education[]</span>
+      </h2>
+
+      <div class="cv-item" data-req="education[]">
+        <div class="cv-item-header">
+          <div>
+            <span class="cv-item-title" data-req="education[].degree">BSc (Hons) Computer Science</span>
+            <span class="tag tag-req">REQ degree</span>
+            &mdash;
+            <span data-req="education[].institution">University of Bristol</span>
+            <span class="tag tag-req">REQ institution</span>
+          </div>
+          <div class="cv-role-dates" data-opt="education[].dateRange">
+            1998 &ndash; 2001
+            <span class="tag tag-opt">OPT dateRange</span>
+          </div>
+        </div>
+        <div class="cv-item-meta" data-opt="education[].details">
+          First-Class Honours; thesis on fault-tolerant distributed consensus.
+          <span class="tag tag-opt">OPT details</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CERTIFICATIONS & AWARDS (Optional Section) -->
+    <section class="cv-section" data-opt="certifications">
+      <h2 class="cv-section-title">
+        Certifications &amp; Awards
+        <span class="tag tag-opt">OPT section: certifications[]</span>
+      </h2>
+
+      <div class="cv-item" data-req="certifications[]">
+        <span class="cv-item-title" data-req="certifications[].name">AWS Certified Solutions Architect &ndash; Professional</span>
+        <span class="tag tag-req">REQ name</span>
+        <span class="cv-item-meta" data-opt="certifications[].issuer">&mdash; Amazon Web Services</span>
+        <span class="tag tag-opt">OPT issuer</span>
+        <span class="cv-item-meta" data-opt="certifications[].date">(2023)</span>
+        <span class="tag tag-opt">OPT date</span>
+        <div class="cv-clarifier" data-opt="certifications[].note">
+          Renewed 2023; originally certified 2019.
+          <span class="tag tag-opt">OPT note</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CUSTOM / CREATIVE SECTIONS (Optional Section — discriminated union of 4 layout primitives) -->
+
+    <!-- 9a. kind: "prose" (e.g. Point of View / Thesis) -->
+    <section class="cv-section" data-opt="customSections" data-section-key="custom:point-of-view">
+      <h2 class="cv-section-title">
+        Point of View
+        <span class="tag tag-req">REQ id: "point-of-view"</span>
+        <span class="tag tag-req">REQ heading</span>
+        <span class="tag tag-req">REQ kind: "prose"</span>
+        <span class="tag tag-opt">OPT customSections[]</span>
+      </h2>
+
+      <div class="cv-prose-block">
+        <p class="cv-prose-quote" data-opt="customSections[].pullQuote">
+          Most "scaling problems" are actually organizational communication problems wearing a distributed-systems disguise.
+          <span class="tag tag-opt">OPT pullQuote</span>
+        </p>
+        <p data-req="customSections[].body">
+          Over 25 years, the highest-leverage architectural decisions I have made were almost always deletions: removing unnecessary service boundaries, collapsing brittle abstractions, and giving small teams clear end-to-end ownership before reaching for heavier infrastructure.
+          <span class="tag tag-req">REQ body</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 9b. kind: "keyValue" (e.g. User Manual / How I Work) -->
+    <section class="cv-section" data-opt="customSections" data-section-key="custom:user-manual">
+      <h2 class="cv-section-title">
+        User Manual (How I Work)
+        <span class="tag tag-req">REQ id: "user-manual"</span>
+        <span class="tag tag-req">REQ heading</span>
+        <span class="tag tag-req">REQ kind: "keyValue"</span>
+        <span class="tag tag-opt">OPT customSections[]</span>
+      </h2>
+
+      <p class="cv-custom-intro" data-opt="customSections[].intro">
+        A short operating guide to de-risk working together from day one:
+        <span class="tag tag-opt">OPT intro</span>
+      </p>
+
+      <div class="cv-kv-grid" data-req="customSections[].entries">
+        <div class="cv-kv-label" data-req="customSections[].entries[].label">Communication <span class="tag tag-req">REQ label</span></div>
+        <div data-req="customSections[].entries[].value">Async writing first (short RFCs, crisp decision docs); synchronous calls reserved for high-ambiguity debates. <span class="tag tag-req">REQ value</span></div>
+
+        <div class="cv-kv-label">Best Environment</div>
+        <div>High-trust teams with messy, real-world constraints where technical strategy and hands-on execution stay close.</div>
+
+        <div class="cv-kv-label">Known Blind Spots</div>
+        <div>Can over-index on long-term elegance during early discovery; I rely on strong product partners to keep prototypes scrappy.</div>
+      </div>
+    </section>
+
+    <!-- 9c. kind: "cards" (e.g. Selected Artifacts / Proof of Work) -->
+    <section class="cv-section" data-opt="customSections" data-section-key="custom:artifacts">
+      <h2 class="cv-section-title">
+        Selected Artifacts &amp; Proof of Work
+        <span class="tag tag-req">REQ id: "artifacts"</span>
+        <span class="tag tag-req">REQ heading</span>
+        <span class="tag tag-req">REQ kind: "cards"</span>
+        <span class="tag tag-opt">OPT customSections[]</span>
+      </h2>
+
+      <div class="cv-card-list" data-req="customSections[].entries">
+        <div class="cv-card">
+          <div class="cv-card-header">
+            <span class="cv-card-title" data-req="customSections[].entries[].title">Zero-Downtime Ledger Migration Teardown</span>
+            <span class="tag tag-req">REQ title</span>
+            <span class="cv-card-badge" data-opt="customSections[].entries[].badge">Architecture Write-up</span>
+            <span class="tag tag-opt">OPT badge</span>
+            <span class="cv-item-meta" data-opt="customSections[].entries[].url"><a href="https://example.com/ledger-teardown">example.com/ledger-teardown</a> <span class="tag tag-opt">OPT url</span></span>
+          </div>
+          <p class="cv-card-summary" data-req="customSections[].entries[].summary">
+            Detailed post-implementation breakdown of dual-writing and reconciling 400M financial records without halting settlement.
+            <span class="tag tag-req">REQ summary</span>
+          </p>
+        </div>
+
+        <div class="cv-card">
+          <div class="cv-card-header">
+            <span class="cv-card-title">Latency Budget Simulator</span>
+            <span class="cv-card-badge">Live Tool</span>
+            <span class="cv-item-meta"><a href="https://example.com/latency-sim">example.com/latency-sim</a></span>
+          </div>
+          <p class="cv-card-summary">
+            Interactive browser tool built to help product and engineering teams reason about tail-latency amplification in fan-out services.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9d. kind: "cards" with takeaway (e.g. Notable Failures / Anti-CV) -->
+    <section class="cv-section" data-opt="customSections" data-section-key="custom:anti-cv">
+      <h2 class="cv-section-title">
+        Notable Failures (The Anti-CV)
+        <span class="tag tag-req">REQ id: "anti-cv"</span>
+        <span class="tag tag-req">REQ heading</span>
+        <span class="tag tag-req">REQ kind: "cards"</span>
+        <span class="tag tag-opt">OPT customSections[]</span>
+      </h2>
+
+      <div class="cv-card-list">
+        <div class="cv-card">
+          <div class="cv-card-header">
+            <span class="cv-card-title">Premature Multi-Region Active-Active Rewrite</span>
+            <span class="cv-card-badge">2018 Bet</span>
+          </div>
+          <p class="cv-card-summary">
+            Spent 6 months building active-active database replication for a resilience requirement that turned out to be hypothetical; rolled back after operational complexity outpaced team bandwidth.
+          </p>
+          <p class="cv-card-takeaway" data-opt="customSections[].entries[].takeaway">
+            <strong data-opt="customSections[].entries[].takeawayLabel">Lesson:</strong>
+            <span class="tag tag-opt">OPT takeawayLabel</span>
+            Verify the actual business cost of 5 minutes of regional failover before paying the permanent tax of distributed consensus.
+            <span class="tag tag-opt">OPT takeaway</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9e. kind: "cards" (e.g. Side Quests & Rabbit Holes) -->
+    <section class="cv-section" data-opt="customSections" data-section-key="custom:side-quests">
+      <h2 class="cv-section-title">
+        Side Quests &amp; Rabbit Holes
+        <span class="tag tag-req">REQ id: "side-quests"</span>
+        <span class="tag tag-req">REQ heading</span>
+        <span class="tag tag-req">REQ kind: "cards"</span>
+        <span class="tag tag-opt">OPT customSections[]</span>
+      </h2>
+
+      <div class="cv-card-list">
+        <div class="cv-card">
+          <div class="cv-card-header">
+            <span class="cv-card-title">E-Ink Weather &amp; Transit Wall Display</span>
+            <span class="cv-card-badge">Hardware / ESP32</span>
+            <span class="cv-item-meta"><a href="https://github.com/example/eink-board">github.com/example/eink-board</a></span>
+          </div>
+          <p class="cv-card-summary">
+            Solar-assisted low-power e-paper dashboard running for 9 months per charge, built to explore embedded Rust and ultra-low-power telemetry.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9f. kind: "list" (e.g. Speaking & Community / General Bullets) -->
+    <section class="cv-section" data-opt="customSections" data-section-key="custom:speaking">
+      <h2 class="cv-section-title">
+        Speaking &amp; Community
+        <span class="tag tag-req">REQ id: "speaking"</span>
+        <span class="tag tag-req">REQ heading</span>
+        <span class="tag tag-req">REQ kind: "list"</span>
+        <span class="tag tag-opt">OPT customSections[]</span>
+      </h2>
+
+      <ul class="cv-bullets" data-req="customSections[].items">
+        <li>Regular speaker on legacy modernization and pragmatic architecture (QCon London, LeadDev). <span class="tag tag-req">REQ items[]</span></li>
+        <li>Languages: English (Native), French (Conversational).</li>
+      </ul>
+    </section>
+
+    <!-- 10. FOOTER NOTE (Optional Document-Level Clarifier) -->
+    <footer class="cv-footer-note" data-opt="footerNote">
+      References and extended 25-year project portfolio available on request.
+      <span class="tag tag-opt">OPT footerNote</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const btn = document.getElementById("toggleSchemaBtn");
+    btn.addEventListener("click", () => {
+      const showing = document.body.classList.toggle("show-schema");
+      btn.textContent = showing ? "Hide Schema Annotations" : "Show Schema Annotations";
+    });
+  </script>
+</body>
+</html>
