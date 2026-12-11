@@ -34,7 +34,17 @@ This repository contains **only** the `tlcv` application and fictional example d
 
 ## Status
 
-Currently in pre-implementation planning—Phase 1 specification is complete and ready for implementation.
+**Phase 1 is complete** — foundation, Zod schemas, local file-backed vault storage, deterministic HTML/PDF rendering (`generic` template + Playwright/pdf-lib), Hono API, and live-reloading Vite template preview are implemented and tested.
+
+### Quick Start
+
+```bash
+pnpm install      # Install dependencies
+pnpm seed         # Optional: copy data.example/ into gitignored data/
+pnpm dev          # Start local API (127.0.0.1:3001) + Vite preview UI (localhost:5173)
+pnpm test         # Run Vitest unit & integration test suite
+pnpm check        # Run Biome lint/format check + TypeScript typecheck
+```
 
 ## License
 
