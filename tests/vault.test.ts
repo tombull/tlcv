@@ -217,6 +217,7 @@ describe("VaultRepository", () => {
       hasProfile: true,
       roleCount: 2,
       entryCount: 2,
+      needsRefinementCount: 1,
       rulesetCount: 1,
       outputSlugs: ["sample-full"],
       warnings: [],

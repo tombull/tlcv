@@ -1,6 +1,10 @@
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import type { z } from "zod";
+import { comparePartialDatesDesc } from "../../shared/dates";
+import { resolveUpdatedBody } from "../../shared/profile-merge";
 import {
+  type ApplyVaultChangesRequest,
+  ApplyVaultChangesRequestSchema,
   CvDocumentSchema,
   type EntryFrontmatter,
   EntryFrontmatterSchema,
@@ -15,6 +19,7 @@ import {
   type RulesetRecord,
   RulesetSchema,
   type SavedOutput,
+  SlugSchema,
 } from "../../shared/schemas";
 import type { VaultStore } from "../ports/vault-store";
 import {
@@ -28,6 +33,35 @@ const ENTRIES_PREFIX = "career/entries";
 const RULESETS_PREFIX = "rulesets";
 const OUTPUTS_PREFIX = "outputs";
 
+export class InvalidCareerPathError extends Error {
+  constructor(relPath: string) {
+    super(
+      `Invalid career path "${relPath}": must be career/profile.yaml, career/roles/<slug>.md, or career/entries/<slug>.md`,
+    );
+    this.name = "InvalidCareerPathError";
+  }
+}
+
+export class SlugCollisionError extends Error {
+  constructor(
+    public readonly kind: "role" | "entry",
+    public readonly id: string,
+  ) {
+    super(`${kind === "role" ? "Role" : "Entry"} "${id}" already exists`);
+    this.name = "SlugCollisionError";
+  }
+}
+
+export class VaultItemNotFoundError extends Error {
+  constructor(
+    public readonly kind: "role" | "entry",
+    public readonly id: string,
+  ) {
+    super(`${kind === "role" ? "Role" : "Entry"} "${id}" not found`);
+    this.name = "VaultItemNotFoundError";
+  }
+}
+
 export interface VaultWarning {
   path: string;
   message: string;
@@ -37,9 +71,47 @@ export interface VaultSummary {
   hasProfile: boolean;
   roleCount: number;
   entryCount: number;
+  needsRefinementCount: number;
   rulesetCount: number;
   outputSlugs: string[];
   warnings: VaultWarning[];
+}
+
+export interface ApplyVaultChangesResult {
+  applied: {
+    profileUpdated: boolean;
+    rolesCreated: string[];
+    rolesUpdated: string[];
+    entriesCreated: string[];
+    entriesUpdated: string[];
+  };
+  summary: VaultSummary;
+}
+
+export function assertAllowedCareerPath(relPath: string): void {
+  if (
+    relPath.includes("\\") ||
+    relPath.includes("\0") ||
+    relPath.includes("..")
+  ) {
+    throw new InvalidCareerPathError(relPath);
+  }
+
+  if (relPath === PROFILE_PATH) {
+    return;
+  }
+
+  const roleId = extractDirectChildId(relPath, ROLES_PREFIX, ".md");
+  if (roleId !== null && SlugSchema.safeParse(roleId).success) {
+    return;
+  }
+
+  const entryId = extractDirectChildId(relPath, ENTRIES_PREFIX, ".md");
+  if (entryId !== null && SlugSchema.safeParse(entryId).success) {
+    return;
+  }
+
+  throw new InvalidCareerPathError(relPath);
 }
 
 function formatZodError(error: z.ZodError): string {
@@ -145,12 +217,38 @@ function extractDirectChildId(
 export class VaultRepository {
   constructor(private readonly store: VaultStore) {}
 
+  getStore(): VaultStore {
+    return this.store;
+  }
+
   async getProfile(): Promise<Profile | null> {
     const raw = await this.store.read(PROFILE_PATH);
     if (raw === null) {
       return null;
     }
     return parseYamlWithSchema(raw, ProfileSchema, PROFILE_PATH);
+  }
+
+  async getProfileSafe(): Promise<{
+    profile: Profile | null;
+    warning?: VaultWarning;
+  }> {
+    const raw = await this.store.read(PROFILE_PATH);
+    if (raw === null) {
+      return { profile: null };
+    }
+    try {
+      const profile = parseYamlWithSchema(raw, ProfileSchema, PROFILE_PATH);
+      return { profile };
+    } catch (err) {
+      return {
+        profile: null,
+        warning: {
+          path: PROFILE_PATH,
+          message: err instanceof Error ? err.message : String(err),
+        },
+      };
+    }
   }
 
   async saveProfile(profile: Profile): Promise<void> {
@@ -182,6 +280,51 @@ export class VaultRepository {
     return roles;
   }
 
+  async listRolesSafe(): Promise<{
+    roles: RoleRecord[];
+    warnings: VaultWarning[];
+  }> {
+    const paths = await this.store.list(ROLES_PREFIX);
+    const roles: RoleRecord[] = [];
+    const warnings: VaultWarning[] = [];
+
+    for (const filePath of paths) {
+      const id = extractDirectChildId(filePath, ROLES_PREFIX, ".md");
+      if (!id) {
+        continue;
+      }
+      const raw = await this.store.read(filePath);
+      if (raw === null) {
+        continue;
+      }
+      try {
+        const { data, body } = parseMarkdownWithFrontmatter(
+          raw,
+          RoleFrontmatterSchema,
+        );
+        roles.push({ id, frontmatter: data, body });
+      } catch (err) {
+        warnings.push({
+          path: filePath,
+          message: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+
+    roles.sort((a, b) => {
+      const dateCmp = comparePartialDatesDesc(
+        a.frontmatter.startDate,
+        b.frontmatter.startDate,
+      );
+      if (dateCmp !== 0) {
+        return dateCmp;
+      }
+      return a.id.localeCompare(b.id);
+    });
+
+    return { roles, warnings };
+  }
+
   async getRole(id: string): Promise<RoleRecord | null> {
     assertValidSegment(id, "role id");
     const filePath = `${ROLES_PREFIX}/${id}.md`;
@@ -207,9 +350,44 @@ export class VaultRepository {
     await this.store.write(`${ROLES_PREFIX}/${id}.md`, content);
   }
 
-  async deleteRole(id: string): Promise<void> {
+  async deleteRole(
+    id: string,
+    options?: { cleanReferences?: boolean },
+  ): Promise<{ cleanedEntryIds: string[] }> {
     assertValidSegment(id, "role id");
     await this.store.delete(`${ROLES_PREFIX}/${id}.md`);
+
+    const cleanedEntryIds: string[] = [];
+    if (options?.cleanReferences) {
+      const { entries } = await this.listEntriesSafe();
+      for (const entry of entries) {
+        if (!entry.frontmatter.roleIds?.includes(id)) {
+          continue;
+        }
+        const remainingRoleIds = entry.frontmatter.roleIds.filter(
+          (roleId) => roleId !== id,
+        );
+        const { roleIds: _removed, ...restFrontmatter } = entry.frontmatter;
+        const updatedFrontmatter: EntryFrontmatter =
+          remainingRoleIds.length > 0
+            ? { ...restFrontmatter, roleIds: remainingRoleIds }
+            : restFrontmatter;
+        await this.saveEntry(entry.id, updatedFrontmatter, entry.body);
+        cleanedEntryIds.push(entry.id);
+      }
+    }
+
+    return { cleanedEntryIds };
+  }
+
+  async findEntriesReferencingRole(
+    roleId: string,
+  ): Promise<Array<{ id: string; title: string }>> {
+    assertValidSegment(roleId, "role id");
+    const { entries } = await this.listEntriesSafe();
+    return entries
+      .filter((entry) => entry.frontmatter.roleIds?.includes(roleId))
+      .map((entry) => ({ id: entry.id, title: entry.frontmatter.title }));
   }
 
   async listEntries(): Promise<EntryRecord[]> {
@@ -231,6 +409,41 @@ export class VaultRepository {
       entries.push({ id, frontmatter: data, body });
     }
     return entries;
+  }
+
+  async listEntriesSafe(): Promise<{
+    entries: EntryRecord[];
+    warnings: VaultWarning[];
+  }> {
+    const paths = await this.store.list(ENTRIES_PREFIX);
+    const entries: EntryRecord[] = [];
+    const warnings: VaultWarning[] = [];
+
+    for (const filePath of paths) {
+      const id = extractDirectChildId(filePath, ENTRIES_PREFIX, ".md");
+      if (!id) {
+        continue;
+      }
+      const raw = await this.store.read(filePath);
+      if (raw === null) {
+        continue;
+      }
+      try {
+        const { data, body } = parseMarkdownWithFrontmatter(
+          raw,
+          EntryFrontmatterSchema,
+        );
+        entries.push({ id, frontmatter: data, body });
+      } catch (err) {
+        warnings.push({
+          path: filePath,
+          message: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+
+    entries.sort((a, b) => a.id.localeCompare(b.id));
+    return { entries, warnings };
   }
 
   async getEntry(id: string): Promise<EntryRecord | null> {
@@ -261,6 +474,174 @@ export class VaultRepository {
   async deleteEntry(id: string): Promise<void> {
     assertValidSegment(id, "entry id");
     await this.store.delete(`${ENTRIES_PREFIX}/${id}.md`);
+  }
+
+  async readRawCareerFile(relPath: string): Promise<string | null> {
+    assertAllowedCareerPath(relPath);
+    return this.store.read(relPath);
+  }
+
+  async writeRawCareerFile(
+    relPath: string,
+    content: string,
+  ): Promise<{ valid: boolean; warning?: VaultWarning }> {
+    assertAllowedCareerPath(relPath);
+    await this.store.write(relPath, content);
+
+    try {
+      if (relPath === PROFILE_PATH) {
+        parseYamlWithSchema(content, ProfileSchema, relPath);
+      } else if (relPath.startsWith(`${ROLES_PREFIX}/`)) {
+        parseMarkdownWithFrontmatter(content, RoleFrontmatterSchema);
+      } else {
+        parseMarkdownWithFrontmatter(content, EntryFrontmatterSchema);
+      }
+      return { valid: true };
+    } catch (err) {
+      return {
+        valid: false,
+        warning: {
+          path: relPath,
+          message: err instanceof Error ? err.message : String(err),
+        },
+      };
+    }
+  }
+
+  async applyVaultChanges(
+    request: ApplyVaultChangesRequest,
+  ): Promise<ApplyVaultChangesResult> {
+    const parsed = ApplyVaultChangesRequestSchema.parse(request);
+
+    const seenRoleCreates = new Set<string>();
+    const stagedRoles: Array<{
+      action: "create" | "update";
+      id: string;
+      frontmatter: RoleFrontmatter;
+      body: string;
+    }> = [];
+
+    for (const role of parsed.roles ?? []) {
+      if (role.action === "create") {
+        if (seenRoleCreates.has(role.id)) {
+          throw new SlugCollisionError("role", role.id);
+        }
+        const existingRaw = await this.store.read(
+          `${ROLES_PREFIX}/${role.id}.md`,
+        );
+        if (existingRaw !== null) {
+          throw new SlugCollisionError("role", role.id);
+        }
+        seenRoleCreates.add(role.id);
+        stagedRoles.push({
+          action: "create",
+          id: role.id,
+          frontmatter: role.frontmatter,
+          body: role.body,
+        });
+      } else {
+        const existing = await this.getRole(role.id);
+        if (existing === null) {
+          throw new VaultItemNotFoundError("role", role.id);
+        }
+        const resolvedBody = resolveUpdatedBody(
+          existing.body,
+          role.body,
+          role.bodyMode ?? "replace",
+        );
+        stagedRoles.push({
+          action: "update",
+          id: role.id,
+          frontmatter: role.frontmatter,
+          body: resolvedBody,
+        });
+      }
+    }
+
+    const seenEntryCreates = new Set<string>();
+    const stagedEntries: Array<{
+      action: "create" | "update";
+      id: string;
+      frontmatter: EntryFrontmatter;
+      body: string;
+    }> = [];
+
+    for (const entry of parsed.entries ?? []) {
+      if (entry.action === "create") {
+        if (seenEntryCreates.has(entry.id)) {
+          throw new SlugCollisionError("entry", entry.id);
+        }
+        const existingRaw = await this.store.read(
+          `${ENTRIES_PREFIX}/${entry.id}.md`,
+        );
+        if (existingRaw !== null) {
+          throw new SlugCollisionError("entry", entry.id);
+        }
+        seenEntryCreates.add(entry.id);
+        stagedEntries.push({
+          action: "create",
+          id: entry.id,
+          frontmatter: entry.frontmatter,
+          body: entry.body,
+        });
+      } else {
+        const existing = await this.getEntry(entry.id);
+        if (existing === null) {
+          throw new VaultItemNotFoundError("entry", entry.id);
+        }
+        const resolvedBody = resolveUpdatedBody(
+          existing.body,
+          entry.body,
+          entry.bodyMode ?? "replace",
+        );
+        stagedEntries.push({
+          action: "update",
+          id: entry.id,
+          frontmatter: entry.frontmatter,
+          body: resolvedBody,
+        });
+      }
+    }
+
+    let profileUpdated = false;
+    const rolesCreated: string[] = [];
+    const rolesUpdated: string[] = [];
+    const entriesCreated: string[] = [];
+    const entriesUpdated: string[] = [];
+
+    if (parsed.profile !== undefined) {
+      await this.saveProfile(parsed.profile);
+      profileUpdated = true;
+    }
+
+    for (const role of stagedRoles) {
+      await this.saveRole(role.id, role.frontmatter, role.body);
+      if (role.action === "create") {
+        rolesCreated.push(role.id);
+      } else {
+        rolesUpdated.push(role.id);
+      }
+    }
+
+    for (const entry of stagedEntries) {
+      await this.saveEntry(entry.id, entry.frontmatter, entry.body);
+      if (entry.action === "create") {
+        entriesCreated.push(entry.id);
+      } else {
+        entriesUpdated.push(entry.id);
+      }
+    }
+
+    return {
+      applied: {
+        profileUpdated,
+        rolesCreated,
+        rolesUpdated,
+        entriesCreated,
+        entriesUpdated,
+      },
+      summary: await this.loadVaultSummary(),
+    };
   }
 
   async listRulesets(): Promise<RulesetRecord[]> {
@@ -373,6 +754,7 @@ export class VaultRepository {
     let hasProfile = false;
     let roleCount = 0;
     let entryCount = 0;
+    let needsRefinementCount = 0;
     let rulesetCount = 0;
     const outputSlugs: string[] = [];
 
@@ -422,8 +804,14 @@ export class VaultRepository {
         continue;
       }
       try {
-        parseMarkdownWithFrontmatter(raw, EntryFrontmatterSchema);
+        const parsed = parseMarkdownWithFrontmatter(
+          raw,
+          EntryFrontmatterSchema,
+        );
         entryCount += 1;
+        if (parsed.data.needsRefinement) {
+          needsRefinementCount += 1;
+        }
       } catch (err) {
         warnings.push({
           path: filePath,
@@ -507,6 +895,7 @@ export class VaultRepository {
       hasProfile,
       roleCount,
       entryCount,
+      needsRefinementCount,
       rulesetCount,
       outputSlugs,
       warnings,
