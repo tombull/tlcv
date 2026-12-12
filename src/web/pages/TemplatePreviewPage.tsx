@@ -4,11 +4,6 @@ import { renderCvToHtml } from "../../core/templates/render";
 import type { VaultSummary } from "../../core/vault/repository";
 import type { CvDocument, OutputMeta } from "../../shared/schemas";
 
-interface HealthResponse {
-  ok: boolean;
-  dataDir: string;
-}
-
 interface OutputResponse {
   cv: CvDocument;
   meta: OutputMeta;
@@ -21,17 +16,10 @@ interface PdfResultState {
   filename: string;
 }
 
-function formatDataDirLabel(dataDir: string): string {
-  const normalized = dataDir.replaceAll("\\", "/").replace(/\/+$/, "");
-  const parts = normalized.split("/");
-  return parts[parts.length - 1] || dataDir;
-}
-
 export function TemplatePreviewPage() {
   const templates = useMemo(() => listTemplates(), []);
   const defaultTemplateId = templates[0]?.id ?? "generic";
 
-  const [dataDir, setDataDir] = useState<string | null>(null);
   const [summary, setSummary] = useState<VaultSummary | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string>("");
   const [output, setOutput] = useState<OutputResponse | null>(null);
@@ -74,24 +62,18 @@ export function TemplatePreviewPage() {
       setLoadingVault(true);
       setLoadError(null);
       try {
-        const [healthRes, summaryRes] = await Promise.all([
-          fetch("/api/health", { signal: controller.signal }),
-          fetch("/api/vault/summary", { signal: controller.signal }),
-        ]);
+        const summaryRes = await fetch("/api/vault/summary", {
+          signal: controller.signal,
+        });
 
-        if (!healthRes.ok) {
-          throw new Error(`Health check failed (HTTP ${healthRes.status})`);
-        }
         if (!summaryRes.ok) {
           throw new Error(
             `Failed to load vault summary (HTTP ${summaryRes.status})`,
           );
         }
 
-        const healthData = (await healthRes.json()) as HealthResponse;
         const summaryData = (await summaryRes.json()) as VaultSummary;
 
-        setDataDir(healthData.dataDir);
         setSummary(summaryData);
 
         const initialSlug = summaryData.outputSlugs.includes("sample-full")
@@ -237,25 +219,10 @@ export function TemplatePreviewPage() {
   const activeTemplate = templates.find((tpl) => tpl.id === templateId);
 
   return (
-    <div className="flex h-screen flex-col bg-slate-100 text-slate-900">
-      <header className="border-b border-slate-200 bg-white px-4 py-3 shadow-xs">
+    <div className="flex min-h-0 flex-1 flex-col bg-slate-100 text-slate-900">
+      <div className="shrink-0 border-b border-slate-200 bg-white px-4 py-2.5">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-lg font-bold tracking-tight text-slate-900">
-              tl;cv
-            </span>
-            <span className="text-slate-300">/</span>
-            <span className="text-sm font-medium text-slate-600">
-              Template Preview
-            </span>
-            {dataDir && (
-              <span
-                title={dataDir}
-                className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-xs text-slate-600 ring-1 ring-slate-200"
-              >
-                {formatDataDirLabel(dataDir)}
-              </span>
-            )}
             {selectedSlug && (
               <span className="rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-xs text-blue-700 ring-1 ring-blue-200">
                 {selectedSlug}
@@ -354,7 +321,7 @@ export function TemplatePreviewPage() {
             PDF Error: {pdfError}
           </div>
         )}
-      </header>
+      </div>
 
       <main className="flex min-h-0 flex-1 flex-col p-4">
         {loadingVault || loadingOutput ? (
