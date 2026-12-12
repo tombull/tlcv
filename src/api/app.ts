@@ -1,14 +1,19 @@
 import { Hono } from "hono";
 import { z } from "zod";
+import { createLlmRegistry, type LlmRegistry, UsageTracker } from "../core/llm";
 import type { PdfRenderer } from "../core/ports/pdf-renderer";
 import { getTemplate } from "../core/templates";
 import { renderCvToHtml } from "../core/templates/render";
 import type { VaultRepository } from "../core/vault/repository";
 import { CvDocumentSchema, SlugSchema } from "../shared/schemas";
+import { registerIntakeRoutes } from "./routes/intake";
+import { registerVaultRoutes } from "./routes/vault";
 
 export interface AppDeps {
   vaultRepo: VaultRepository;
   pdfRenderer: PdfRenderer;
+  llmRegistry?: LlmRegistry;
+  usageTracker?: UsageTracker;
   dataDir: string;
 }
 
@@ -25,6 +30,9 @@ const RenderPdfRequestSchema = z.object({
 
 export function createApp(deps: AppDeps): Hono {
   const app = new Hono();
+  const llmRegistry = deps.llmRegistry ?? createLlmRegistry({});
+  const usageTracker =
+    deps.usageTracker ?? new UsageTracker({ store: deps.vaultRepo.getStore() });
 
   app.get("/api/health", (c) => {
     return c.json({ ok: true, dataDir: deps.dataDir }, 200);
@@ -33,6 +41,13 @@ export function createApp(deps: AppDeps): Hono {
   app.get("/api/vault/summary", async (c) => {
     const summary = await deps.vaultRepo.loadVaultSummary();
     return c.json(summary, 200);
+  });
+
+  registerVaultRoutes(app, deps.vaultRepo);
+  registerIntakeRoutes(app, {
+    vaultRepo: deps.vaultRepo,
+    llmRegistry,
+    usageTracker,
   });
 
   app.get("/api/outputs/:slug", async (c) => {
