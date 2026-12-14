@@ -142,6 +142,16 @@ export const BUILTIN_MODEL_PRICING: Readonly<Record<string, ModelPricingRate>> =
       outputPer1M: 0.4,
       cachedInputPer1M: 0.025,
     },
+
+    // Decision Models
+    "gemini-decision-1": {
+      inputPer1M: 0.1,
+      outputPer1M: 0,
+    },
+    "typesafe/jev": {
+      inputPer1M: 0.042,
+      outputPer1M: 0,
+    },
   };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
