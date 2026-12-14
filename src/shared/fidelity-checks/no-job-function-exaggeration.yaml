@@ -1,0 +1,11 @@
+id: no-job-function-exaggeration
+appliesTo:
+  - experience
+  - earlierCareer
+  - summary
+  - custom
+polarity: negative
+description: No unjustifiable exaggeration of job title, seniority, authority, or job function.
+instructions: Does this CV section contain any unjustifiable exaggeration of job title, seniority, authority, or job function compared to the source career files?
+trueDescription: The section inflates scope, leadership authority, title, or ownership beyond what the source files reasonably support.
+falseDescription: Framing is faithful to the candidate's actual role and scope (concise polishing is acceptable).

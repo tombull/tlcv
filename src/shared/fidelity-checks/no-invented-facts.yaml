@@ -1,0 +1,7 @@
+id: no-invented-facts
+appliesTo: all
+polarity: negative
+description: No companies, projects, awards, degrees, certifications, or factual claims absent from source files.
+instructions: Does this CV section introduce any companies, projects, awards, degrees, certifications, or factual claims that are absent from the source career files?
+trueDescription: The section states concrete facts, entities, or credentials not grounded in the source material.
+falseDescription: All factual assertions are grounded in the source career files.

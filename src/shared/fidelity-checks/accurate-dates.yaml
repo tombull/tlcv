@@ -1,0 +1,12 @@
+id: accurate-dates
+appliesTo:
+  - experience
+  - earlierCareer
+  - education
+  - certifications
+  - projects
+polarity: positive
+description: All dates and date ranges are factually consistent with source career files.
+instructions: Are all dates and date ranges in this CV section factually consistent with the source career files?
+trueDescription: Every start date, end date, year, or range matches or accurately summarizes the source files.
+falseDescription: Any date is altered, extended, fabricated, or contradicts the source files.

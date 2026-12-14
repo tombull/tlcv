@@ -1,0 +1,11 @@
+id: supported-metrics-claims
+appliesTo:
+  - experience
+  - summary
+  - projects
+  - custom
+polarity: positive
+description: All concrete metrics, numbers, scale claims, and outcomes are supported by source files.
+instructions: Are all concrete metrics, numbers, scale claims, and outcomes in this CV section supported by the source career files?
+trueDescription: Every number, percentage, team size, revenue/latency figure, or outcome traces back to the source files (or no specific metrics are claimed).
+falseDescription: One or more metrics or outcomes appear invented or materially distorted.

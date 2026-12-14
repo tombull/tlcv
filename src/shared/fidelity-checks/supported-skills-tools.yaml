@@ -1,0 +1,11 @@
+id: supported-skills-tools
+appliesTo:
+  - experience
+  - skills
+  - projects
+  - summary
+polarity: positive
+description: All technologies, tools, methodologies, and skills mentioned are supported by source files.
+instructions: Are all technologies, tools, methodologies, and skills mentioned in this CV section supported by the source career files?
+trueDescription: Every listed skill, language, framework, or platform appears in or is directly evidenced by the source files.
+falseDescription: Unmentioned or fabricated skills/technologies are claimed.
