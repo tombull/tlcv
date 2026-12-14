@@ -12,6 +12,7 @@ import {
 } from "./lib/api";
 import { useRoute } from "./lib/router";
 import { BrainDumpPage } from "./pages/BrainDumpPage";
+import { GeneratePage } from "./pages/GeneratePage";
 import { InterviewerPage } from "./pages/InterviewerPage";
 import { RulesetsPage } from "./pages/RulesetsPage";
 import { TemplatePreviewPage } from "./pages/TemplatePreviewPage";
@@ -93,6 +94,14 @@ export function App() {
   let content: React.ReactNode;
   if (pathname.startsWith("/preview")) {
     content = <TemplatePreviewPage />;
+  } else if (pathname.startsWith("/generate")) {
+    content = (
+      <GeneratePage
+        llmStatus={llmStatus}
+        onNavigate={navigate}
+        onUsageRecorded={() => void refreshMonthUsage()}
+      />
+    );
   } else if (pathname.startsWith("/rulesets")) {
     content = (
       <RulesetsPage onVaultChanged={() => void refreshVaultSummary()} />
