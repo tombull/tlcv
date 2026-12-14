@@ -23,9 +23,15 @@ importers:
       '@ai-sdk/react':
         specifier: ^4.0.200
         version: 4.0.200(react@19.3.1)(zod@4.6.7)
+      '@firecrawl/pdf-inspector-wasm':
+        specifier: ^1.27.2
+        version: 1.27.2
       '@hono/node-server':
         specifier: ^2.1.11
         version: 2.1.11(hono@5.0.1)
+      '@iyulab/undoc':
+        specifier: ^0.31.0
+        version: 0.31.0
       ai:
         specifier: ^7.1.4
         version: 7.1.4(zod@4.6.7)
@@ -373,11 +379,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@firecrawl/pdf-inspector-wasm@1.27.2':
+    resolution: {integrity: sha512-Y0jgdYamPQ0y8DVM51dy52eOCJT/rrNKww8BFqnkx+wXjt9PUmEkfiXd0OI6NjBVecOfxfzRr06HXXae3BMNdA==}
+
   '@hono/node-server@2.1.11':
     resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
     engines: {node: '>=20'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
+
+  '@iyulab/undoc@0.31.0':
+    resolution: {integrity: sha512-U5g8RAze5oJaFDfJAQ0cYQHJ90J/J+i5/uJqzJ0Zcb4IWEOhtW2oXBq0wcT1QgdSG7My6WN3gKk/QpaqnQI4zA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1696,9 +1708,13 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@firecrawl/pdf-inspector-wasm@1.27.2': {}
+
   '@hono/node-server@2.1.11(hono@5.0.1)':
     dependencies:
       hono: 5.0.1
+
+  '@iyulab/undoc@0.31.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

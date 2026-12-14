@@ -6,6 +6,9 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   root: path.resolve(import.meta.dirname, "src/web"),
+  optimizeDeps: {
+    exclude: ["@firecrawl/pdf-inspector-wasm", "@iyulab/undoc"],
+  },
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/web"),
     emptyOutDir: true,

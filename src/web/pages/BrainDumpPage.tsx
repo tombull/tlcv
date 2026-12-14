@@ -11,6 +11,12 @@ import {
   fetchRoles,
   submitBrainDump,
 } from "../lib/api";
+import {
+  ACCEPT_FILE_TYPES,
+  DocumentParseError,
+  MAX_EXTRACTED_CHARS,
+  parseUploadedFile,
+} from "../lib/document-parser";
 
 export interface BrainDumpPageProps {
   llmStatus: LlmRoleStatus | null;
@@ -18,8 +24,7 @@ export interface BrainDumpPageProps {
   onUsageRecorded: () => void;
 }
 
-const MAX_CHARS = 200_000;
-const MAX_FILE_BYTES = 200 * 1024;
+const MAX_CHARS = MAX_EXTRACTED_CHARS;
 
 function formatUsageMicroBadge(usage: LlmUsageEvent): string {
   const inTokens = usage.inputTokens.toLocaleString();
@@ -72,6 +77,9 @@ export function BrainDumpPage({
   const [filename, setFilename] = useState<string | undefined>(undefined);
   const [hint, setHint] = useState("");
   const [fileError, setFileError] = useState<string | null>(null);
+  const [fileWarning, setFileWarning] = useState<string | null>(null);
+  const [parsingFile, setParsingFile] = useState(false);
+  const [parsingFilename, setParsingFilename] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
 
   const [extracting, setExtracting] = useState(false);
@@ -89,42 +97,38 @@ export function BrainDumpPage({
   const llmUnconfigured = Boolean(llmStatus && !llmStatus.configured);
   const isOverLimit = text.length > MAX_CHARS;
   const canSubmit =
-    !extracting && !llmUnconfigured && !isOverLimit && text.trim().length > 0;
+    !extracting &&
+    !parsingFile &&
+    !llmUnconfigured &&
+    !isOverLimit &&
+    text.trim().length > 0;
 
   async function handleFile(file: File) {
     setFileError(null);
-    const lowerName = file.name.toLowerCase();
-    if (!lowerName.endsWith(".md") && !lowerName.endsWith(".txt")) {
-      setFileError(
-        `Unsupported file "${file.name}". Please upload a .md or .txt file.`,
-      );
-      return;
-    }
-    if (file.size > MAX_FILE_BYTES) {
-      setFileError(
-        `File "${file.name}" is too large (${Math.ceil(file.size / 1024)} KB). Maximum supported size is 200 KB.`,
-      );
-      return;
-    }
+    setFileWarning(null);
+    setParsingFile(true);
+    setParsingFilename(file.name);
 
     try {
-      const content = await file.text();
-      if (content.length > MAX_CHARS) {
-        setFileError(
-          `File "${file.name}" exceeds the ${MAX_CHARS.toLocaleString()} character limit.`,
-        );
-        return;
-      }
+      const parsed = await parseUploadedFile(file);
       setText((prev) =>
         prev.trim().length === 0
-          ? content
-          : `${prev.trimEnd()}\n\n---\n\n${content}`,
+          ? parsed.text
+          : `${prev.trimEnd()}\n\n---\n\n${parsed.text}`,
       );
-      setFilename(file.name);
+      setFilename(parsed.filename);
+      setFileWarning(parsed.warning ?? null);
     } catch (err) {
-      setFileError(
-        err instanceof Error ? err.message : "Failed to read uploaded file",
-      );
+      if (err instanceof DocumentParseError) {
+        setFileError(err.message);
+      } else {
+        setFileError(
+          err instanceof Error ? err.message : "Failed to read uploaded file",
+        );
+      }
+    } finally {
+      setParsingFile(false);
+      setParsingFilename(null);
     }
   }
 
@@ -168,9 +172,14 @@ export function BrainDumpPage({
           </h1>
           <p className="text-xs text-slate-600">
             Paste rough career notes, anecdotes, or an old CV — or drop a{" "}
-            <code className="font-mono">.md</code> /{" "}
-            <code className="font-mono">.txt</code> file — to extract structured
-            drafts and diffs for your Career Vault.
+            <code className="font-mono">.pdf</code>,{" "}
+            <code className="font-mono">.docx</code>,{" "}
+            <code className="font-mono">.pptx</code>,{" "}
+            <code className="font-mono">.xlsx</code>,{" "}
+            <code className="font-mono">.md</code>, or{" "}
+            <code className="font-mono">.txt</code> file (parsed locally in your
+            browser) — to extract structured drafts and diffs for your Career
+            Vault.
           </p>
         </header>
 
@@ -202,12 +211,30 @@ export function BrainDumpPage({
             }`}
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-medium text-slate-700">
-                Drop a <code className="font-mono">.md</code> or{" "}
-                <code className="font-mono">.txt</code> file here
-              </span>
-              <span className="text-slate-400">· max 200 KB</span>
-              {filename && (
+              {parsingFile ? (
+                <span className="inline-flex items-center gap-2 font-medium text-blue-700">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-blue-300 border-t-blue-700"
+                  />
+                  Parsing {parsingFilename ?? "document"} locally...
+                </span>
+              ) : (
+                <>
+                  <span className="font-medium text-slate-700">
+                    Drop a <code className="font-mono">.pdf</code>,{" "}
+                    <code className="font-mono">.docx</code>,{" "}
+                    <code className="font-mono">.pptx</code>,{" "}
+                    <code className="font-mono">.xlsx</code>,{" "}
+                    <code className="font-mono">.md</code>, or{" "}
+                    <code className="font-mono">.txt</code> file here
+                  </span>
+                  <span className="text-slate-400">
+                    · max 10 MB (200 KB for text)
+                  </span>
+                </>
+              )}
+              {!parsingFile && filename && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 font-mono text-[11px] font-medium text-blue-800 ring-1 ring-blue-200">
                   {filename}
                   <button
@@ -227,7 +254,8 @@ export function BrainDumpPage({
                 ref={fileInputRef}
                 id={fileInputId}
                 type="file"
-                accept=".md,.txt,text/markdown,text/plain"
+                accept={ACCEPT_FILE_TYPES}
+                disabled={parsingFile}
                 className="sr-only"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
@@ -239,13 +267,28 @@ export function BrainDumpPage({
               />
               <button
                 type="button"
+                disabled={parsingFile}
                 onClick={() => fileInputRef.current?.click()}
-                className="cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Choose file
+                {parsingFile ? "Parsing..." : "Choose file"}
               </button>
             </div>
           </section>
+
+          {fileWarning && (
+            <div className="flex items-start justify-between gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <span>{fileWarning}</span>
+              <button
+                type="button"
+                aria-label="Dismiss parsing warning"
+                onClick={() => setFileWarning(null)}
+                className="cursor-pointer font-semibold text-amber-700 hover:text-amber-950"
+              >
+                ×
+              </button>
+            </div>
+          )}
 
           {fileError && (
             <div className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-900">
@@ -312,12 +355,17 @@ export function BrainDumpPage({
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <button
               type="button"
-              disabled={extracting || (text.length === 0 && !filename && !hint)}
+              disabled={
+                extracting ||
+                parsingFile ||
+                (text.length === 0 && !filename && !hint && !fileWarning)
+              }
               onClick={() => {
                 setText("");
                 setFilename(undefined);
                 setHint("");
                 setFileError(null);
+                setFileWarning(null);
                 setExtractError(null);
               }}
               className="cursor-pointer rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
