@@ -4,6 +4,7 @@ import { serve } from "@hono/node-server";
 import { LocalFsVaultStore } from "../adapters/local-fs-vault-store";
 import { PlaywrightPdfRenderer } from "../adapters/playwright-pdf-renderer";
 import { createApp } from "../api/app";
+import { createDecisionRegistry } from "../core/decision";
 import { createLlmRegistry, createUsageTracker } from "../core/llm";
 import { VaultRepository } from "../core/vault/repository";
 
@@ -35,12 +36,14 @@ const vaultStore = new LocalFsVaultStore(dataDir);
 const vaultRepo = new VaultRepository(vaultStore);
 const pdfRenderer = new PlaywrightPdfRenderer();
 const llmRegistry = createLlmRegistry(process.env);
+const decisionRegistry = createDecisionRegistry(process.env, llmRegistry);
 const usageTracker = createUsageTracker(vaultStore, process.env);
 
 const app = createApp({
   vaultRepo,
   pdfRenderer,
   llmRegistry,
+  decisionRegistry,
   usageTracker,
   dataDir,
 });

@@ -1,6 +1,7 @@
 import type { UIMessage } from "ai";
 import type { Hono } from "hono";
 import { z } from "zod";
+import type { DecisionRegistry } from "../../core/decision";
 import {
   BrainDumpInputError,
   MAX_BRAIN_DUMP_CHARS,
@@ -22,6 +23,7 @@ import {
 export interface IntakeRouteDeps {
   vaultRepo: VaultRepository;
   llmRegistry: LlmRegistry;
+  decisionRegistry?: DecisionRegistry;
   usageTracker: UsageTracker;
 }
 
@@ -44,7 +46,18 @@ const InterviewRequestSchema = z.object({
 
 export function registerIntakeRoutes(app: Hono, deps: IntakeRouteDeps): void {
   app.get("/api/llm/status", (c) => {
-    return c.json(deps.llmRegistry.getStatus(), 200);
+    const llmStatus = deps.llmRegistry.getStatus();
+    const decisionStatus = deps.decisionRegistry?.getStatus();
+    return c.json(
+      {
+        roles: {
+          ...llmStatus.roles,
+          ...(decisionStatus ? { decision: decisionStatus.roleStatus } : {}),
+        },
+        ...(decisionStatus ? { evaluator: decisionStatus.evaluator } : {}),
+      },
+      200,
+    );
   });
 
   app.get("/api/llm/usage", async (c) => {

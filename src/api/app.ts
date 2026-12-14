@@ -1,18 +1,25 @@
 import { Hono } from "hono";
 import { z } from "zod";
+import {
+  createDecisionRegistry,
+  type DecisionRegistry,
+} from "../core/decision";
 import { createLlmRegistry, type LlmRegistry, UsageTracker } from "../core/llm";
 import type { PdfRenderer } from "../core/ports/pdf-renderer";
 import { getTemplate } from "../core/templates";
 import { renderCvToHtml } from "../core/templates/render";
 import type { VaultRepository } from "../core/vault/repository";
 import { CvDocumentSchema, SlugSchema } from "../shared/schemas";
+import { registerGenerateRoutes } from "./routes/generate";
 import { registerIntakeRoutes } from "./routes/intake";
+import { registerRulesetRoutes } from "./routes/rulesets";
 import { registerVaultRoutes } from "./routes/vault";
 
 export interface AppDeps {
   vaultRepo: VaultRepository;
   pdfRenderer: PdfRenderer;
   llmRegistry?: LlmRegistry;
+  decisionRegistry?: DecisionRegistry;
   usageTracker?: UsageTracker;
   dataDir: string;
 }
@@ -31,6 +38,8 @@ const RenderPdfRequestSchema = z.object({
 export function createApp(deps: AppDeps): Hono {
   const app = new Hono();
   const llmRegistry = deps.llmRegistry ?? createLlmRegistry({});
+  const decisionRegistry =
+    deps.decisionRegistry ?? createDecisionRegistry({}, llmRegistry);
   const usageTracker =
     deps.usageTracker ?? new UsageTracker({ store: deps.vaultRepo.getStore() });
 
@@ -44,9 +53,18 @@ export function createApp(deps: AppDeps): Hono {
   });
 
   registerVaultRoutes(app, deps.vaultRepo);
+  registerRulesetRoutes(app, deps.vaultRepo);
   registerIntakeRoutes(app, {
     vaultRepo: deps.vaultRepo,
     llmRegistry,
+    decisionRegistry,
+    usageTracker,
+  });
+  registerGenerateRoutes(app, {
+    vaultRepo: deps.vaultRepo,
+    pdfRenderer: deps.pdfRenderer,
+    llmRegistry,
+    decisionRegistry,
     usageTracker,
   });
 
