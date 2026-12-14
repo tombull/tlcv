@@ -1,16 +1,24 @@
-import { LlmProviderIdSchema, type LlmRole } from "../../shared/schemas";
+import {
+  GenerativeLlmProviderIdSchema,
+  type GenerativeLlmRole,
+} from "../../shared/schemas";
 import type { ModelPricingRate } from "./pricing";
 import type { LlmEnv, ParsedModelSpec } from "./types";
 
-export const LLM_ROLES: readonly LlmRole[] = ["intake", "draft", "judge"];
+export const LLM_ROLES: readonly GenerativeLlmRole[] = [
+  "intake",
+  "draft",
+  "judge",
+];
 
-export const ROLE_ENV_VAR_MAP: Readonly<Record<LlmRole, string>> = {
+export const ROLE_ENV_VAR_MAP: Readonly<Record<GenerativeLlmRole, string>> = {
   intake: "LLM_MODEL_INTAKE",
   draft: "LLM_MODEL_DRAFT",
   judge: "LLM_MODEL_JUDGE",
 };
 
-const SUPPORTED_PROVIDERS_TEXT = LlmProviderIdSchema.options.join(", ");
+const SUPPORTED_PROVIDERS_TEXT =
+  GenerativeLlmProviderIdSchema.options.join(", ");
 
 /**
  * Parses a `<provider>:<modelId>` specification, splitting only on the first `:`
@@ -28,7 +36,7 @@ export function parseModelSpec(raw: string): ParsedModelSpec {
   const providerPart = trimmed.slice(0, sepIndex).trim();
   const modelId = trimmed.slice(sepIndex + 1).trim();
 
-  const providerResult = LlmProviderIdSchema.safeParse(providerPart);
+  const providerResult = GenerativeLlmProviderIdSchema.safeParse(providerPart);
   if (!providerResult.success) {
     throw new Error(
       `Unsupported LLM provider "${providerPart}" in "${raw}". Supported providers: ${SUPPORTED_PROVIDERS_TEXT}.`,
@@ -53,7 +61,7 @@ export function parseModelSpec(raw: string): ParsedModelSpec {
  * then falling back to `LLM_MODEL_DEFAULT`.
  */
 export function resolveRoleModelSpec(
-  role: LlmRole,
+  role: GenerativeLlmRole,
   env: LlmEnv,
 ): { spec?: ParsedModelSpec; error?: string } {
   const roleEnvVar = ROLE_ENV_VAR_MAP[role];

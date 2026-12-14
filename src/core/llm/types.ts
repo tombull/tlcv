@@ -1,12 +1,24 @@
 import type { LanguageModel } from "ai";
-import type { LlmProviderId, LlmRole } from "../../shared/schemas";
+import type {
+  DecisionProviderId,
+  GenerativeLlmProviderId,
+  GenerativeLlmRole,
+  LlmProviderId,
+  LlmRole,
+} from "../../shared/schemas";
 
-export type { LlmProviderId, LlmRole };
+export type {
+  DecisionProviderId,
+  GenerativeLlmProviderId,
+  GenerativeLlmRole,
+  LlmProviderId,
+  LlmRole,
+};
 
 export type LlmEnv = Record<string, string | undefined>;
 
 export interface ParsedModelSpec {
-  provider: LlmProviderId;
+  provider: GenerativeLlmProviderId;
   modelId: string;
   raw: string;
 }
@@ -19,8 +31,23 @@ export interface LlmRoleStatus {
   reason?: string;
 }
 
+export type EvaluatorMode =
+  | "decision-model"
+  | "judge-fallback"
+  | "unconfigured";
+
+export interface EvaluatorStatus {
+  mode: EvaluatorMode;
+  provider?: LlmProviderId;
+  modelId?: string;
+  reason?: string;
+}
+
 export interface LlmStatus {
-  roles: Record<LlmRole, LlmRoleStatus>;
+  roles: Record<GenerativeLlmRole, LlmRoleStatus> & {
+    decision?: LlmRoleStatus;
+  };
+  evaluator?: EvaluatorStatus;
 }
 
 export interface ResolvedModel {
@@ -31,7 +58,7 @@ export interface ResolvedModel {
 }
 
 export interface LlmRegistry {
-  getModel(role: LlmRole): ResolvedModel;
+  getModel(role: GenerativeLlmRole): ResolvedModel;
   getStatus(): LlmStatus;
 }
 

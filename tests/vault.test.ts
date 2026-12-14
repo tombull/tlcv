@@ -7,7 +7,12 @@ import {
   parseMarkdownWithFrontmatter,
   serializeMarkdownWithFrontmatter,
 } from "../src/core/vault/frontmatter";
-import { VaultRepository } from "../src/core/vault/repository";
+import {
+  assertAllowedRulesetPath,
+  InvalidRulesetPathError,
+  VaultItemNotFoundError,
+  VaultRepository,
+} from "../src/core/vault/repository";
 import {
   EntryFrontmatterSchema,
   RoleFrontmatterSchema,
@@ -218,7 +223,7 @@ describe("VaultRepository", () => {
       roleCount: 2,
       entryCount: 2,
       needsRefinementCount: 1,
-      rulesetCount: 1,
+      rulesetCount: 3,
       outputSlugs: ["sample-full"],
       warnings: [],
     });
@@ -243,7 +248,11 @@ describe("VaultRepository", () => {
     ]);
 
     const rulesets = await repo.listRulesets();
-    expect(rulesets.map((r) => r.id)).toEqual(["principal-2p"]);
+    expect(rulesets.map((r) => r.id)).toEqual([
+      "advisory-creative",
+      "executive-1p",
+      "principal-2p",
+    ]);
 
     const output = await repo.getOutput("sample-full");
     expect(output).not.toBeNull();
@@ -384,5 +393,74 @@ describe("VaultRepository", () => {
     for (const warning of summary.warnings) {
       expect(warning.message.length).toBeGreaterThan(0);
     }
+  });
+
+  it("supports resilient ruleset listing, deletion, raw read/write repair, and path validation", async () => {
+    const root = await createTempDir();
+    const store = new LocalFsVaultStore(root);
+    const repo = new VaultRepository(store);
+
+    // Path allowlist checks
+    expect(() =>
+      assertAllowedRulesetPath("rulesets/principal-2p.yaml"),
+    ).not.toThrow();
+    for (const badPath of [
+      "rulesets/../evil.yaml",
+      "rulesets/nested/foo.yaml",
+      "rulesets/BadCaps.yaml",
+      "rulesets/no-ext",
+      "career/profile.yaml",
+      "rulesets/foo.md",
+      "rulesets/a\\b.yaml",
+    ]) {
+      expect(() => assertAllowedRulesetPath(badPath), badPath).toThrow(
+        InvalidRulesetPathError,
+      );
+    }
+
+    // Save two valid rulesets + one malformed YAML file
+    await repo.saveRuleset("zeta-ruleset", {
+      name: "Zeta",
+      directives: "Be concise.",
+    });
+    await repo.saveRuleset("alpha-ruleset", {
+      name: "Alpha",
+      directives: "Be thorough.",
+    });
+    await store.write("rulesets/broken.yaml", "name: [unclosed\n");
+
+    const safe = await repo.listRulesetsSafe();
+    expect(safe.rulesets.map((r) => r.id)).toEqual([
+      "alpha-ruleset",
+      "zeta-ruleset",
+    ]);
+    expect(safe.warnings).toHaveLength(1);
+    expect(safe.warnings[0]?.path).toBe("rulesets/broken.yaml");
+
+    // Raw read & repair
+    expect(await repo.readRawRulesetFile("missing-ruleset")).toBeNull();
+    expect(await repo.readRawRulesetFile("broken")).toBe("name: [unclosed\n");
+
+    const invalidWrite = await repo.writeRawRulesetFile(
+      "broken",
+      "name: Still Missing Directives\n",
+    );
+    expect(invalidWrite.valid).toBe(false);
+    expect(invalidWrite.error).toContain("directives");
+
+    const validWrite = await repo.writeRawRulesetFile(
+      "broken",
+      "name: Repaired\ndirectives: Keep it factual.\n",
+    );
+    expect(validWrite.valid).toBe(true);
+    expect(validWrite.ruleset?.id).toBe("broken");
+    expect(validWrite.ruleset?.data.name).toBe("Repaired");
+
+    // Delete ruleset (existing and missing)
+    await repo.deleteRuleset("broken");
+    expect(await repo.getRuleset("broken")).toBeNull();
+    await expect(repo.deleteRuleset("broken")).rejects.toThrow(
+      VaultItemNotFoundError,
+    );
   });
 });

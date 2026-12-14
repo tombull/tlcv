@@ -5,11 +5,11 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import type { LanguageModel } from "ai";
 import { LLM_ROLES, resolveRoleModelSpec } from "./config";
 import {
+  type GenerativeLlmProviderId,
+  type GenerativeLlmRole,
   type LlmEnv,
   LlmNotConfiguredError,
-  type LlmProviderId,
   type LlmRegistry,
-  type LlmRole,
   type LlmRoleStatus,
   type LlmStatus,
   type ParsedModelSpec,
@@ -22,7 +22,7 @@ interface RoleResolution {
 }
 
 function checkProviderCredentials(
-  provider: LlmProviderId,
+  provider: GenerativeLlmProviderId,
   env: LlmEnv,
 ): string | null {
   switch (provider) {
@@ -75,7 +75,7 @@ function instantiateLanguageModel(
   }
 }
 
-function resolveRole(role: LlmRole, env: LlmEnv): RoleResolution {
+function resolveRole(role: GenerativeLlmRole, env: LlmEnv): RoleResolution {
   const { spec, error } = resolveRoleModelSpec(role, env);
   if (!spec) {
     return {
@@ -116,16 +116,16 @@ function resolveRole(role: LlmRole, env: LlmEnv): RoleResolution {
  * Never reads `process.env` directly and never exposes API keys in `getStatus()`.
  */
 export function createLlmRegistry(env: LlmEnv): LlmRegistry {
-  const resolutions: Record<LlmRole, RoleResolution> = {
+  const resolutions: Record<GenerativeLlmRole, RoleResolution> = {
     intake: resolveRole("intake", env),
     draft: resolveRole("draft", env),
     judge: resolveRole("judge", env),
   };
 
-  const cachedModels = new Map<LlmRole, ResolvedModel>();
+  const cachedModels = new Map<GenerativeLlmRole, ResolvedModel>();
 
   return {
-    getModel(role: LlmRole): ResolvedModel {
+    getModel(role: GenerativeLlmRole): ResolvedModel {
       const cached = cachedModels.get(role);
       if (cached) {
         return cached;
@@ -150,7 +150,7 @@ export function createLlmRegistry(env: LlmEnv): LlmRegistry {
     },
 
     getStatus(): LlmStatus {
-      const roles = {} as Record<LlmRole, LlmRoleStatus>;
+      const roles = {} as Record<GenerativeLlmRole, LlmRoleStatus>;
       for (const role of LLM_ROLES) {
         roles[role] = { ...resolutions[role].status };
       }

@@ -154,6 +154,7 @@ export class UsageTracker {
   private readonly store: VaultStore;
   private readonly pricingOverrides: Record<string, ModelPricingRate>;
   private readonly monthlyBudgetUsd: number | undefined;
+  private appendQueue: Promise<void> = Promise.resolve();
 
   constructor(options: UsageTrackerOptions) {
     this.store = options.store;
@@ -203,7 +204,14 @@ export class UsageTracker {
     };
   }
 
-  async appendEvent(event: LlmUsageEvent): Promise<void> {
+  appendEvent(event: LlmUsageEvent): Promise<void> {
+    const task = this.appendQueue.then(() => this.appendEventDirect(event));
+    // Ensure a failed write does not poison subsequent queued appends.
+    this.appendQueue = task.catch(() => {});
+    return task;
+  }
+
+  private async appendEventDirect(event: LlmUsageEvent): Promise<void> {
     const monthKey = event.timestamp.slice(0, 7);
     const shardPath = shardPathForMonth(monthKey);
     const existing = await this.store.read(shardPath);

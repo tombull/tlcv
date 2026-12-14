@@ -1,12 +1,28 @@
 import { z } from "zod";
 
-export const LlmRoleSchema = z.enum(["intake", "draft", "judge"]);
+export const GenerativeLlmRoleSchema = z.enum(["intake", "draft", "judge"]);
+
+export const LlmRoleSchema = z.enum(["intake", "draft", "judge", "decision"]);
+
+export const GenerativeLlmProviderIdSchema = z.enum([
+  "anthropic",
+  "openai",
+  "google",
+  "openai-compatible",
+]);
+
+export const DecisionProviderIdSchema = z.enum([
+  "google-decisions",
+  "typesafe",
+]);
 
 export const LlmProviderIdSchema = z.enum([
   "anthropic",
   "openai",
   "google",
   "openai-compatible",
+  "google-decisions",
+  "typesafe",
 ]);
 
 export const LlmCostSourceSchema = z.enum(["provider", "estimated", "unknown"]);
@@ -62,7 +78,12 @@ export const LlmUsageSummarySchema = z.object({
   budget: LlmBudgetStatusSchema,
 });
 
+export type GenerativeLlmRole = z.infer<typeof GenerativeLlmRoleSchema>;
 export type LlmRole = z.infer<typeof LlmRoleSchema>;
+export type GenerativeLlmProviderId = z.infer<
+  typeof GenerativeLlmProviderIdSchema
+>;
+export type DecisionProviderId = z.infer<typeof DecisionProviderIdSchema>;
 export type LlmProviderId = z.infer<typeof LlmProviderIdSchema>;
 export type LlmCostSource = z.infer<typeof LlmCostSourceSchema>;
 export type LlmUsageRange = z.infer<typeof LlmUsageRangeSchema>;

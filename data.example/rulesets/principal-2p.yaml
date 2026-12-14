@@ -1,6 +1,7 @@
 name: Principal Engineer (2-Page)
 description: Balanced 2-page executive/principal technical CV emphasizing systems architecture, leadership impact, and compressed earlier career history.
 template: generic
+maxTurns: 3
 defaultSectionOrder:
   - summary
   - skills
@@ -28,3 +29,6 @@ fuzzyRules:
   - id: no-fluff-tone
     description: Direct, grounded, principal-level voice without buzzword padding.
     criterion: Summary and role descriptions avoid empty clichés (e.g. "passionate rockstar", "synergy") and remain specific to the candidate's actual work.
+  - id: jd-alignment
+    description: Key requirements in the target request are addressed honestly using real vault experience.
+    criterion: The CV foregrounds relevant experience, skills, and outcomes matching the target request without fabricating unsupported qualifications.

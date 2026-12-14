@@ -1,0 +1,32 @@
+name: Executive Summary (1-Page)
+description: High-signal 1-page executive brief for VP, Director, CTO, and Head of Engineering roles emphasizing strategic scope and business outcomes.
+template: executive-navy
+maxTurns: 3
+defaultSectionOrder:
+  - summary
+  - experience
+  - earlierCareer
+  - skills
+  - education
+directives: |
+  Target a tight, executive-ready 1-page CV for VP, Director, CTO, or Head of Engineering opportunities.
+  - Lead with strategic scope, organizational scale, budget/delivery outcomes, and cross-functional impact.
+  - Keep recent experience roles focused on 2–3 high-impact bullets each; omit low-level implementation trivia.
+  - Aggressively compress older roles into `earlierCareer` to preserve clean 1-page density and whitespace.
+  - Preserve exact dates and factual details from the career vault; never invent metrics, titles, or timelines.
+deterministicRules:
+  maxPages: 1
+  requiredSections:
+    - summary
+    - experience
+  strictDateFidelity: true
+fuzzyRules:
+  - id: executive-framing
+    description: Framing emphasizes strategic leadership, org/delivery outcomes, and business impact.
+    criterion: The summary and experience bullets consistently highlight strategic scope, organizational impact, and executive-level outcomes rather than day-to-day tactical tasks.
+  - id: concise-1p-density
+    description: Tight, high-signal 1-page density with concise bullets and minimal repetition.
+    criterion: Every bullet is concise and non-redundant, with recent roles limited to 2–3 high-impact bullets and earlier roles compressed appropriately for a 1-page brief.
+  - id: jd-alignment
+    description: Key requirements in the target request are addressed honestly using real vault experience.
+    criterion: The CV foregrounds relevant leadership scope, domain experience, and outcomes matching the target request without fabricating unsupported qualifications.

@@ -15,7 +15,7 @@ import {
   type RoleFrontmatter,
   RoleFrontmatterSchema,
   type RoleRecord,
-  type Ruleset,
+  type RulesetInput,
   type RulesetRecord,
   RulesetSchema,
   type SavedOutput,
@@ -42,22 +42,40 @@ export class InvalidCareerPathError extends Error {
   }
 }
 
+export class InvalidRulesetPathError extends Error {
+  constructor(relPath: string) {
+    super(`Invalid ruleset path "${relPath}": must be rulesets/<slug>.yaml`);
+    this.name = "InvalidRulesetPathError";
+  }
+}
+
+function formatVaultItemKind(kind: "role" | "entry" | "ruleset"): string {
+  switch (kind) {
+    case "role":
+      return "Role";
+    case "entry":
+      return "Entry";
+    case "ruleset":
+      return "Ruleset";
+  }
+}
+
 export class SlugCollisionError extends Error {
   constructor(
-    public readonly kind: "role" | "entry",
+    public readonly kind: "role" | "entry" | "ruleset",
     public readonly id: string,
   ) {
-    super(`${kind === "role" ? "Role" : "Entry"} "${id}" already exists`);
+    super(`${formatVaultItemKind(kind)} "${id}" already exists`);
     this.name = "SlugCollisionError";
   }
 }
 
 export class VaultItemNotFoundError extends Error {
   constructor(
-    public readonly kind: "role" | "entry",
+    public readonly kind: "role" | "entry" | "ruleset",
     public readonly id: string,
   ) {
-    super(`${kind === "role" ? "Role" : "Entry"} "${id}" not found`);
+    super(`${formatVaultItemKind(kind)} "${id}" not found`);
     this.name = "VaultItemNotFoundError";
   }
 }
@@ -112,6 +130,23 @@ export function assertAllowedCareerPath(relPath: string): void {
   }
 
   throw new InvalidCareerPathError(relPath);
+}
+
+export function assertAllowedRulesetPath(relPath: string): void {
+  if (
+    relPath.includes("\\") ||
+    relPath.includes("\0") ||
+    relPath.includes("..")
+  ) {
+    throw new InvalidRulesetPathError(relPath);
+  }
+
+  const rulesetId = extractDirectChildId(relPath, RULESETS_PREFIX, ".yaml");
+  if (rulesetId !== null && SlugSchema.safeParse(rulesetId).success) {
+    return;
+  }
+
+  throw new InvalidRulesetPathError(relPath);
 }
 
 function formatZodError(error: z.ZodError): string {
@@ -662,6 +697,38 @@ export class VaultRepository {
     return rulesets;
   }
 
+  async listRulesetsSafe(): Promise<{
+    rulesets: RulesetRecord[];
+    warnings: VaultWarning[];
+  }> {
+    const paths = await this.store.list(RULESETS_PREFIX);
+    const rulesets: RulesetRecord[] = [];
+    const warnings: VaultWarning[] = [];
+
+    for (const filePath of paths) {
+      const id = extractDirectChildId(filePath, RULESETS_PREFIX, ".yaml");
+      if (!id) {
+        continue;
+      }
+      const raw = await this.store.read(filePath);
+      if (raw === null) {
+        continue;
+      }
+      try {
+        const data = parseYamlWithSchema(raw, RulesetSchema, filePath);
+        rulesets.push({ id, data });
+      } catch (err) {
+        warnings.push({
+          path: filePath,
+          message: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+
+    rulesets.sort((a, b) => a.id.localeCompare(b.id));
+    return { rulesets, warnings };
+  }
+
   async getRuleset(id: string): Promise<RulesetRecord | null> {
     assertValidSegment(id, "ruleset id");
     const filePath = `${RULESETS_PREFIX}/${id}.yaml`;
@@ -673,13 +740,48 @@ export class VaultRepository {
     return { id, data };
   }
 
-  async saveRuleset(id: string, data: Ruleset): Promise<void> {
+  async saveRuleset(id: string, data: RulesetInput): Promise<void> {
     assertValidSegment(id, "ruleset id");
     const validated = RulesetSchema.parse(data);
     await this.store.write(
       `${RULESETS_PREFIX}/${id}.yaml`,
       stringifyYaml(stripUndefined(validated)),
     );
+  }
+
+  async deleteRuleset(id: string): Promise<void> {
+    assertValidSegment(id, "ruleset id");
+    const filePath = `${RULESETS_PREFIX}/${id}.yaml`;
+    const existing = await this.store.read(filePath);
+    if (existing === null) {
+      throw new VaultItemNotFoundError("ruleset", id);
+    }
+    await this.store.delete(filePath);
+  }
+
+  async readRawRulesetFile(id: string): Promise<string | null> {
+    const filePath = `${RULESETS_PREFIX}/${id}.yaml`;
+    assertAllowedRulesetPath(filePath);
+    return this.store.read(filePath);
+  }
+
+  async writeRawRulesetFile(
+    id: string,
+    rawContent: string,
+  ): Promise<{ valid: boolean; error?: string; ruleset?: RulesetRecord }> {
+    const filePath = `${RULESETS_PREFIX}/${id}.yaml`;
+    assertAllowedRulesetPath(filePath);
+    await this.store.write(filePath, rawContent);
+
+    try {
+      const data = parseYamlWithSchema(rawContent, RulesetSchema, filePath);
+      return { valid: true, ruleset: { id, data } };
+    } catch (err) {
+      return {
+        valid: false,
+        error: err instanceof Error ? err.message : String(err),
+      };
+    }
   }
 
   async listOutputSlugs(): Promise<string[]> {

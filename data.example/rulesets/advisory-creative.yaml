@@ -1,0 +1,26 @@
+name: Advisory / Consulting / Portfolio Bio
+description: Narrative-driven 2-page advisory, fractional, or portfolio CV highlighting engagements, perspective, and domain expertise.
+template: editorial-slate
+maxTurns: 3
+directives: |
+  Target a thoughtful, narrative-forward 2-page CV suitable for fractional leadership, technical advisory, consulting, or portfolio engagements.
+  - Encourage clear narrative positioning in the summary and role descriptions that connects past engagements to client/board value.
+  - Use optional `customSections` where genuinely supported by the vault (e.g. a `prose` leadership philosophy, `cards` for selected engagements or speaking, or `keyValue` advisory domains).
+  - Tailor storytelling to the target engagement while remaining grounded and strictly factual—never exaggerate authority, outcomes, or credentials.
+  - Preserve exact dates and factual details from the career vault.
+deterministicRules:
+  maxPages: 2
+  requiredSections:
+    - summary
+    - experience
+  strictDateFidelity: true
+fuzzyRules:
+  - id: advisory-positioning
+    description: Positioning clearly communicates advisory/consulting value, domain depth, and engagement impact.
+    criterion: The CV frames the candidate's experience around clear problem domains, strategic engagements, and tangible outcomes relevant to advisory or consulting work.
+  - id: authentic-voice
+    description: Distinct, grounded, human voice free of generic corporate jargon or hype.
+    criterion: Narrative sections and bullets read as authentic, specific, and understated rather than inflated or cliché-ridden.
+  - id: jd-alignment
+    description: Key requirements in the target request are addressed honestly using real vault experience.
+    criterion: The CV foregrounds relevant experience, advisory domains, and outcomes matching the target request without fabricating unsupported qualifications.

@@ -2,16 +2,24 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { STARTER_RULESET_PRESETS } from "../src/core/vault/presets";
 import {
   comparePartialDates,
   comparePartialDatesDesc,
   formatDateRange,
   formatPartialDate,
 } from "../src/shared/dates";
+import { BUILTIN_FIDELITY_CHECKS } from "../src/shared/fidelity-checks";
 import {
   CustomSectionSchema,
   CvDocumentSchema,
+  DecisionFindingSchema,
   EntryFrontmatterSchema,
+  FidelityChecksConfigSchema,
+  FidelityRuleOverrideSchema,
+  FuzzyRuleSchema,
+  GenerateCvRequestSchema,
+  GenerateSseEventSchema,
   OutputMetaSchema,
   PartialDateSchema,
   ProfileSchema,
@@ -289,8 +297,10 @@ describe("Vault, Ruleset, and Output schemas", () => {
     expect(parsed.success).toBe(true);
     if (parsed.success) {
       expect(parsed.data.template).toBe("generic");
+      expect(parsed.data.maxTurns).toBe(3);
       expect(parsed.data.deterministicRules.maxPages).toBe(2);
-      expect(parsed.data.fuzzyRules).toHaveLength(2);
+      expect(parsed.data.fuzzyRules).toHaveLength(3);
+      expect(parsed.data.fidelityChecks.enabled).toBe(true);
     }
 
     const withDefaults = RulesetSchema.parse({
@@ -298,7 +308,185 @@ describe("Vault, Ruleset, and Output schemas", () => {
       directives: "Keep it concise.",
     });
     expect(withDefaults.template).toBe("generic");
+    expect(withDefaults.maxTurns).toBe(3);
     expect(withDefaults.deterministicRules).toEqual({});
+    expect(withDefaults.fidelityChecks).toEqual({
+      enabled: true,
+      defaultAutoReviseThreshold: 0.25,
+      defaultPassThreshold: 0.75,
+    });
+  });
+
+  it("validates executive-1p.yaml, advisory-creative.yaml, and STARTER_RULESET_PRESETS", () => {
+    const execRaw = readFileSync(
+      path.join(EXAMPLE_ROOT, "rulesets/executive-1p.yaml"),
+      "utf-8",
+    );
+    const execParsed = RulesetSchema.safeParse(parseYaml(execRaw));
+    expect(execParsed.success).toBe(true);
+    if (execParsed.success) {
+      expect(execParsed.data.template).toBe("executive-navy");
+      expect(execParsed.data.deterministicRules.maxPages).toBe(1);
+      expect(execParsed.data.maxTurns).toBe(3);
+      expect(execParsed.data.fuzzyRules?.map((r) => r.id)).toEqual([
+        "executive-framing",
+        "concise-1p-density",
+        "jd-alignment",
+      ]);
+    }
+
+    const advisoryRaw = readFileSync(
+      path.join(EXAMPLE_ROOT, "rulesets/advisory-creative.yaml"),
+      "utf-8",
+    );
+    const advisoryParsed = RulesetSchema.safeParse(parseYaml(advisoryRaw));
+    expect(advisoryParsed.success).toBe(true);
+    if (advisoryParsed.success) {
+      expect(advisoryParsed.data.template).toBe("editorial-slate");
+      expect(advisoryParsed.data.deterministicRules.maxPages).toBe(2);
+      expect(advisoryParsed.data.maxTurns).toBe(3);
+      expect(advisoryParsed.data.fuzzyRules?.map((r) => r.id)).toEqual([
+        "advisory-positioning",
+        "authentic-voice",
+        "jd-alignment",
+      ]);
+    }
+
+    expect(STARTER_RULESET_PRESETS.map((p) => p.id)).toEqual([
+      "principal-2p",
+      "executive-1p",
+      "advisory-creative",
+    ]);
+    for (const preset of STARTER_RULESET_PRESETS) {
+      expect(RulesetSchema.safeParse(preset.data).success, preset.id).toBe(
+        true,
+      );
+    }
+  });
+
+  it("rejects duplicate fuzzyRules IDs and invalid threshold orderings", () => {
+    const dupResult = RulesetSchema.safeParse({
+      name: "Dup Rules",
+      directives: "Keep it honest.",
+      fuzzyRules: [
+        {
+          id: "same-id",
+          description: "First",
+          criterion: "Criterion 1",
+        },
+        {
+          id: "same-id",
+          description: "Second",
+          criterion: "Criterion 2",
+        },
+      ],
+    });
+    expect(dupResult.success).toBe(false);
+    if (!dupResult.success) {
+      expect(dupResult.error.issues[0]?.path).toEqual(["fuzzyRules", 1, "id"]);
+    }
+
+    const badFuzzyThreshold = FuzzyRuleSchema.safeParse({
+      id: "bad-threshold",
+      description: "Bad threshold",
+      criterion: "Criterion",
+      autoReviseThreshold: 0.8,
+      passThreshold: 0.4,
+    });
+    expect(badFuzzyThreshold.success).toBe(false);
+
+    const badOverrideThreshold = FidelityRuleOverrideSchema.safeParse({
+      autoReviseThreshold: 0.9,
+      passThreshold: 0.5,
+    });
+    expect(badOverrideThreshold.success).toBe(false);
+
+    const badConfigThreshold = FidelityChecksConfigSchema.safeParse({
+      defaultAutoReviseThreshold: 0.7,
+      defaultPassThreshold: 0.3,
+    });
+    expect(badConfigThreshold.success).toBe(false);
+  });
+
+  it("validates Phase 3 generation schemas and built-in fidelity checks", () => {
+    expect(BUILTIN_FIDELITY_CHECKS.map((c) => c.id)).toEqual([
+      "accurate-dates",
+      "no-job-function-exaggeration",
+      "supported-metrics-claims",
+      "supported-skills-tools",
+      "no-invented-facts",
+    ]);
+
+    const req = GenerateCvRequestSchema.safeParse({
+      rulesetId: "principal-2p",
+      request: "  Principal Platform Engineer at Example Corp  ",
+      maxTurns: 4,
+    });
+    expect(req.success).toBe(true);
+    if (req.success) {
+      expect(req.data.request).toBe(
+        "Principal Platform Engineer at Example Corp",
+      );
+    }
+
+    expect(
+      GenerateCvRequestSchema.safeParse({
+        rulesetId: "principal-2p",
+        request: "   ",
+      }).success,
+    ).toBe(false);
+
+    const finding = DecisionFindingSchema.safeParse({
+      id: "fidelity:experience[0]:accurate-dates",
+      category: "fidelity",
+      ruleId: "accurate-dates",
+      question: "Are all dates accurate?",
+      description: "Dates match vault.",
+      polarity: "positive",
+      sectionRef: {
+        kind: "experience",
+        index: 0,
+        label: "Experience #1: Chief Widget Architect",
+      },
+      sourcePaths: ["career/roles/2021-example-widgets.md"],
+      rawNoul: 0.92,
+      passScore: 0.92,
+      autoReviseThreshold: 0.25,
+      passThreshold: 0.75,
+      band: "pass",
+      evaluatorKind: "decision-model",
+    });
+    expect(finding.success).toBe(true);
+
+    const startEvent = GenerateSseEventSchema.safeParse({
+      type: "run:start",
+      runId: "run-123",
+      rulesetId: "principal-2p",
+      templateId: "generic",
+      maxTurns: 3,
+      draftModel: "anthropic:claude-sonnet-4-5",
+      evaluatorMode: "decision-model",
+      evaluatorModel: "google-decisions:gemini-decision-1",
+    });
+    expect(startEvent.success).toBe(true);
+
+    const completeEvent = GenerateSseEventSchema.safeParse({
+      type: "run:complete",
+      runId: "run-123",
+      status: "aborted",
+      bestTurnIndex: 0,
+      totalTurns: 0,
+      totalUsage: {
+        calls: 0,
+        inputTokens: 0,
+        outputTokens: 0,
+        totalTokens: 0,
+        estimatedCostUsd: 0,
+        hasUnpricedCalls: false,
+        durationMs: 12,
+      },
+    });
+    expect(completeEvent.success).toBe(true);
   });
 
   it("validates data.example/outputs/sample-full/meta.yaml with OutputMetaSchema", () => {
