@@ -13,6 +13,7 @@ import {
 import { useRoute } from "./lib/router";
 import { BrainDumpPage } from "./pages/BrainDumpPage";
 import { InterviewerPage } from "./pages/InterviewerPage";
+import { RulesetsPage } from "./pages/RulesetsPage";
 import { TemplatePreviewPage } from "./pages/TemplatePreviewPage";
 import { VaultPage } from "./pages/VaultPage";
 
@@ -92,6 +93,10 @@ export function App() {
   let content: React.ReactNode;
   if (pathname.startsWith("/preview")) {
     content = <TemplatePreviewPage />;
+  } else if (pathname.startsWith("/rulesets")) {
+    content = (
+      <RulesetsPage onVaultChanged={() => void refreshVaultSummary()} />
+    );
   } else if (pathname.startsWith("/intake/brain-dump")) {
     content = (
       <BrainDumpPage

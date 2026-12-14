@@ -1,22 +1,28 @@
 import type { ExistingVaultSnapshot } from "../../core/intake/brain-dump";
 import type { LlmStatus } from "../../core/llm/types";
+import type { StarterRulesetPreset } from "../../core/vault/presets";
 import type {
   ApplyVaultChangesResult,
   VaultSummary,
   VaultWarning,
 } from "../../core/vault/repository";
-import type {
-  ApplyVaultChangesRequest,
-  EntryFrontmatter,
-  EntryKind,
-  EntryRecord,
-  LlmUsageEvent,
-  LlmUsageRange,
-  LlmUsageSummary,
-  Profile,
-  RoleFrontmatter,
-  RoleRecord,
-  VaultChangeSet,
+import {
+  type ApplyVaultChangesRequest,
+  type EntryFrontmatter,
+  type EntryKind,
+  type EntryRecord,
+  type GenerateCvRequest,
+  type GenerateSseEvent,
+  GenerateSseEventSchema,
+  type LlmUsageEvent,
+  type LlmUsageRange,
+  type LlmUsageSummary,
+  type Profile,
+  type RoleFrontmatter,
+  type RoleRecord,
+  type RulesetInput,
+  type RulesetRecord,
+  type VaultChangeSet,
 } from "../../shared/schemas";
 
 export class ApiError extends Error {
@@ -314,4 +320,186 @@ export function submitBrainDump(
     method: "POST",
     body: JSON.stringify(payload),
   });
+}
+
+export interface RulesetsListResponse {
+  rulesets: RulesetRecord[];
+  warnings: VaultWarning[];
+}
+
+export interface RulesetPresetsResponse {
+  presets: StarterRulesetPreset[];
+}
+
+export interface RawRulesetResponse {
+  id: string;
+  path: string;
+  raw: string;
+}
+
+export interface SaveRawRulesetResponse {
+  id: string;
+  path: string;
+  valid: boolean;
+  error?: string;
+  ruleset?: RulesetRecord;
+}
+
+export function fetchRulesets(
+  signal?: AbortSignal,
+): Promise<RulesetsListResponse> {
+  return requestJson<RulesetsListResponse>("/api/rulesets", { signal });
+}
+
+export function fetchRulesetPresets(
+  signal?: AbortSignal,
+): Promise<RulesetPresetsResponse> {
+  return requestJson<RulesetPresetsResponse>("/api/rulesets/presets", {
+    signal,
+  });
+}
+
+export function fetchRuleset(
+  id: string,
+  signal?: AbortSignal,
+): Promise<RulesetRecord> {
+  return requestJson<RulesetRecord>(`/api/rulesets/${encodeURIComponent(id)}`, {
+    signal,
+  });
+}
+
+export function createRuleset(payload: {
+  id: string;
+  data: RulesetInput;
+}): Promise<RulesetRecord> {
+  return requestJson<RulesetRecord>("/api/rulesets", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateRuleset(
+  id: string,
+  data: RulesetInput,
+): Promise<RulesetRecord> {
+  return requestJson<RulesetRecord>(`/api/rulesets/${encodeURIComponent(id)}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+}
+
+export function deleteRuleset(id: string): Promise<{ deleted: true }> {
+  return requestJson<{ deleted: true }>(
+    `/api/rulesets/${encodeURIComponent(id)}`,
+    { method: "DELETE" },
+  );
+}
+
+export function fetchRawRuleset(
+  id: string,
+  signal?: AbortSignal,
+): Promise<RawRulesetResponse> {
+  return requestJson<RawRulesetResponse>(
+    `/api/rulesets/${encodeURIComponent(id)}/raw`,
+    { signal },
+  );
+}
+
+export function saveRawRuleset(
+  id: string,
+  raw: string,
+): Promise<SaveRawRulesetResponse> {
+  return requestJson<SaveRawRulesetResponse>(
+    `/api/rulesets/${encodeURIComponent(id)}/raw`,
+    {
+      method: "PUT",
+      body: JSON.stringify({ raw }),
+    },
+  );
+}
+
+function parseSseFrame(frame: string): GenerateSseEvent | null {
+  const dataLines: string[] = [];
+  for (const line of frame.split(/\r?\n/)) {
+    if (line.startsWith("data:")) {
+      const value = line.slice(5);
+      dataLines.push(value.startsWith(" ") ? value.slice(1) : value);
+    }
+  }
+  if (dataLines.length === 0) {
+    return null;
+  }
+  const rawData = dataLines.join("\n").trim();
+  if (!rawData) {
+    return null;
+  }
+  let parsedJson: unknown;
+  try {
+    parsedJson = JSON.parse(rawData);
+  } catch {
+    return null;
+  }
+  const parsed = GenerateSseEventSchema.safeParse(parsedJson);
+  return parsed.success ? parsed.data : null;
+}
+
+export async function streamGenerateCv(
+  payload: GenerateCvRequest,
+  options: {
+    onEvent: (event: GenerateSseEvent) => void;
+    signal?: AbortSignal;
+  },
+): Promise<void> {
+  const res = await fetch("/api/generate", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "text/event-stream",
+    },
+    body: JSON.stringify(payload),
+    signal: options.signal,
+  });
+
+  if (!res.ok) {
+    const body: unknown = await res.json().catch(() => null);
+    throw new ApiError(extractErrorMessage(body, res.status), res.status, body);
+  }
+
+  if (!res.body) {
+    throw new ApiError("Missing SSE response stream", res.status);
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) {
+        break;
+      }
+      buffer += decoder.decode(value, { stream: true });
+      const frames = buffer.split(/\r?\n\r?\n/);
+      buffer = frames.pop() ?? "";
+      for (const frame of frames) {
+        const event = parseSseFrame(frame);
+        if (event) {
+          options.onEvent(event);
+        }
+      }
+    }
+
+    buffer += decoder.decode();
+    if (buffer.trim().length > 0) {
+      for (const frame of buffer.split(/\r?\n\r?\n/)) {
+        const event = parseSseFrame(frame);
+        if (event) {
+          options.onEvent(event);
+        }
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
 }

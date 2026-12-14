@@ -40,7 +40,17 @@ const NAV_ITEMS = [
     match: (p: string) => p.startsWith("/intake/interviewer"),
   },
   {
-    label: "Template Preview",
+    label: "Rulesets",
+    to: "/rulesets",
+    match: (p: string) => p.startsWith("/rulesets"),
+  },
+  {
+    label: "Generate",
+    to: "/generate",
+    match: (p: string) => p.startsWith("/generate"),
+  },
+  {
+    label: "Preview",
     to: "/preview",
     match: (p: string) => p.startsWith("/preview"),
   },
@@ -55,8 +65,14 @@ export function NavBar({
   onOpenUsage,
 }: NavBarProps) {
   const needsRefinementCount = vaultSummary?.needsRefinementCount ?? 0;
-  const warningsCount = vaultSummary?.warnings.length ?? 0;
-  const vaultBadgeCount = needsRefinementCount + warningsCount;
+  const warnings = vaultSummary?.warnings ?? [];
+  const careerWarningsCount = warnings.filter((w) =>
+    w.path.startsWith("career/"),
+  ).length;
+  const rulesetWarningsCount = warnings.filter((w) =>
+    w.path.startsWith("rulesets/"),
+  ).length;
+  const vaultBadgeCount = needsRefinementCount + careerWarningsCount;
 
   const budgetStatus = monthUsage?.budget.status ?? "unset";
   const monthSpendUsd =
@@ -106,6 +122,8 @@ export function NavBar({
               const active = item.match(pathname);
               const showVaultBadge =
                 item.to === "/vault" && vaultBadgeCount > 0;
+              const showRulesetsBadge =
+                item.to === "/rulesets" && rulesetWarningsCount > 0;
               return (
                 <button
                   key={item.to}
@@ -121,7 +139,7 @@ export function NavBar({
                   <span>{item.label}</span>
                   {showVaultBadge && (
                     <span
-                      title={`${needsRefinementCount} needing refinement, ${warningsCount} warnings`}
+                      title={`${needsRefinementCount} needing refinement, ${careerWarningsCount} career warnings`}
                       className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold leading-none ${
                         active
                           ? "bg-amber-400 text-slate-950"
@@ -129,6 +147,18 @@ export function NavBar({
                       }`}
                     >
                       {vaultBadgeCount}
+                    </span>
+                  )}
+                  {showRulesetsBadge && (
+                    <span
+                      title={`${rulesetWarningsCount} malformed ruleset file${rulesetWarningsCount === 1 ? "" : "s"}`}
+                      className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold leading-none ${
+                        active
+                          ? "bg-amber-400 text-slate-950"
+                          : "bg-amber-100 text-amber-800 ring-1 ring-amber-300"
+                      }`}
+                    >
+                      {rulesetWarningsCount}
                     </span>
                   )}
                 </button>
