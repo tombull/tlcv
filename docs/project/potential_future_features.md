@@ -54,3 +54,34 @@ Add an interactive coding-agent-style workspace directly inside the `tlcv` web U
 ### 1.3 Suggested Evolution Path
 1. **Near-term (after Phase 2)**: Ship **Path A** first—add a `pnpm vault:validate` script (reusing `VaultRepository.loadVaultSummary()` plus dangling `roleIds` checks) and a concise vault-management `SKILL.md` in the `tlcv` repo. This unlocks arbitrary cross-vault agent workflows immediately at near-zero complexity.
 2. **Later (after Phases 3–4 or alongside Phase 6)**: Re-evaluate **Path B** once real-world vault maintenance patterns are clear and remote R2 deployments make an in-browser virtual-staged agent genuinely valuable.
+
+---
+
+## 2. PDF & DOCX Parsing for CV Ingestion
+
+### 2.1 Motivation & Use Cases
+Phase 2's **Inbox / Brain-Dump Mode** intentionally limits file uploads to plain text and Markdown (`.txt`, `.md`) so extraction behaves uniformly across every LLM provider (including text-only local models) and avoids heavy document-parsing dependencies early on. However, most historical career records—old CVs, LinkedIn PDF exports, consulting bios, and performance reviews—exist as `.pdf` or `.docx` files.
+
+Supporting direct drag-and-drop ingestion of `.pdf` and `.docx` files would remove the manual copy-paste / convert-to-text step when bootstrapping a vault from decades of legacy documents.
+
+### 2.2 Technical Approaches & Trade-Offs
+
+1. **Client-Side Extraction to Text/Markdown (Recommended Baseline)**
+   - Parse uploaded `.pdf` and `.docx` files **in the browser** before sending extracted text to the existing `POST /api/intake/brain-dump` endpoint:
+     - **DOCX**: Unzip in browser (`fflate` or `jszip`) and convert WordprocessingML (`word/document.xml`) to clean Markdown (preserving headings, bullet lists, and tables, e.g., via `mammoth` or a small XML-to-Markdown mapper).
+     - **PDF**: Extract text/reading-order blocks in the browser via `pdfjs-dist` (bundled as an optional lazy-loaded chunk so it adds zero weight to initial page load or server/Workers bundles).
+   - **Strengths**:
+     - Zero server/Cloudflare Workers bundle bloat or native dependency issues.
+     - Works identically with **every** configured LLM provider, including text-only and local Ollama models.
+     - Lets the user inspect and clean up the extracted text in the Brain-Dump editor before spending LLM tokens.
+   - **Limitations**:
+     - Multi-column PDF CVs can occasionally extract out of reading order, and scanned/image-only PDFs contain no text layer.
+
+2. **Native Multimodal PDF Attachments via Vercel AI SDK (Optional Enhancement)**
+   - Send raw PDF bytes directly as a `file` content part (`mediaType: "application/pdf"`) when the configured `intake` model supports native PDF input (e.g., Anthropic Claude, Google Gemini, OpenAI).
+   - **Strengths**: Handles complex multi-column layouts, tables, and scanned PDFs with much higher fidelity than text extraction.
+   - **Limitations**: Provider/model dependent (fails on text-only or many OpenAI-compatible/local models, requiring capability detection or fallback to text extraction) and consumes more input tokens.
+
+### 2.3 Suggested Evolution Path
+- **Step 1**: Add lazy-loaded browser-side `.docx` and `.pdf` text extraction feeding directly into the existing Brain-Dump text box (so the user can review/edit extracted text before submitting and every provider works seamlessly).
+- **Step 2**: Optionally offer a *"Send PDF directly to multimodal model"* toggle for scanned or complex multi-column PDFs when the active `intake` provider supports native PDF attachments.
